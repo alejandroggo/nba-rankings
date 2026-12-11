@@ -156,11 +156,11 @@ td{padding:var(--space-2) var(--space-3);white-space:nowrap;text-align:center;co
 .logo{width:32px;height:32px;object-fit:contain;flex-shrink:0;}
 .tn{font-weight:500;font-size:var(--font-base);}.tw2{font-size:var(--font-xs);color:var(--text-muted);font-style:italic;}
 .pn{font-family:'Bebas Neue',sans-serif;font-size:18px;}
-.nb{font-family:'Bebas Neue',sans-serif;font-size:15px;}
+.nb{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.04em;}
 .pb{display:flex;align-items:center;gap:var(--space-2);min-width:88px;}
 .bt{flex:1;height:3px;background:var(--surface-2);}
 .bf{height:100%;}.plbl{font-size:var(--font-xs);color:var(--text-muted);min-width:32px;text-align:right;}
-.pnv{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold);min-width:52px;text-align:right;line-height:1;}
+.pnv{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.03em;color:var(--gold);min-width:52px;text-align:right;line-height:1;}
 /* === CHARTS === */
 .cg{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5);margin-bottom:var(--space-5);}
 .cc{background:var(--surface);border:1px solid var(--border);padding:var(--space-5);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);}
@@ -501,6 +501,9 @@ async function init() {
       DB.franquicias = [...DB.franquicias, ...extData.extintas];
     }
     if (histRes.ok) DB.historico = await histRes.json();
+    // El puesto se calcula siempre por puntos (la columna # del Sheet puede ir atrasada)
+    DB.franquicias.sort((a,b)=>(b.puntos||0)-(a.puntos||0));
+    let pos=0; DB.franquicias.forEach(f=>{ if(!f.extinta) f.rank=++pos; });
   } catch(e) {
     document.getElementById('loading').innerHTML =
       `<p style="color:var(--neg);font-size:13px;text-align:center">Error al cargar los datos.<br><small style="opacity:.6">${e.message}</small><br><br><small style="opacity:.4">Comprueba que el JSON_URL es correcto y el repo es público.</small></p>`;
