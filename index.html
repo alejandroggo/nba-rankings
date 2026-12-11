@@ -1057,8 +1057,10 @@ function renderEvolucion(){
   const el=document.getElementById('evolucionContent');
   if(!DB.historico){el.innerHTML='<div class="ph">No hay datos históricos disponibles</div>';return;}
 
-  // Current year always comes live from rankings.json
-  const currentYear=new Date().getFullYear();
+  // La temporada en curso viene en vivo de rankings.json y se etiqueta con el año
+  // en que termina: de julio a diciembre ya cuenta como el año siguiente.
+  const now=new Date();
+  const currentYear=now.getFullYear()+(now.getMonth()>=6?1:0);
   const liveData=[...DB.franquicias].filter(d=>!d.extinta).sort((a,b)=>b.puntos-a.puntos)
     .map((d,i)=>({nombre:d.nombre,puntos:d.puntos,rank:i+1}));
   const snaps=[...DB.historico.snapshots.filter(s=>s.year!==currentYear),{year:currentYear,data:liveData}]
