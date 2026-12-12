@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-11T19:19:55.770Z",
+  "actualizado": "2026-12-12T03:43:27.003Z",
   "franquicias": [
     {
       "rank": 1,
@@ -41,8 +41,8 @@
     {
       "rank": 2,
       "nombre": "Boston Celtics",
-      "puntos": 733.5717531849298,
-      "pts_year": 9.285718394745947,
+      "puntos": 734.5717531849298,
+      "pts_year": 9.298376622594049,
       "champ": 18,
       "finals": 5,
       "conf_fin": 16,
@@ -50,7 +50,7 @@
       "primera_ronda": 11,
       "play_in": null,
       "pend": null,
-      "copa": null,
+      "copa": 1,
       "tot_po": 63,
       "pct_80": 3,
       "pct_70": 18,
