@@ -168,16 +168,14 @@ td{padding:var(--space-2) var(--space-3);white-space:nowrap;text-align:center;co
 .csub{font-size:var(--font-xs);color:var(--text-muted);margin-bottom:var(--space-4);}
 .ch{position:relative;height:270px;}.ch.tall{height:400px;}.ch.square{position:relative;}
 /* Gráfico de ventaja entre dos equipos */
-.gap-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-4);flex-wrap:wrap;}
+.gap-card{transition:background var(--transition);}
+.gap-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-4);flex-wrap:wrap;margin-bottom:var(--space-2);}
+.gap-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,3vw,32px);line-height:1.05;letter-spacing:.02em;max-width:640px;}
 .gap-sel{display:flex;align-items:center;gap:var(--space-2);}
 .gap-sel .cmp-sel{width:auto;min-width:190px;}
-.gap-hero{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--space-1) var(--space-3);margin-bottom:var(--space-3);}
-.gap-hero .sc-val{font-size:44px;}
-.gap-table{width:100%;border-collapse:collapse;margin-top:var(--space-4);font-size:var(--font-sm);}
-.gap-table th,.gap-table td{padding:var(--space-2) var(--space-3);text-align:right;border-bottom:1px solid var(--border);cursor:default;}
-.gap-table th:hover{color:var(--text-muted);}
-.gap-table th:first-child,.gap-table td:first-child{text-align:left;}
+.ch.gap-ch{height:360px;}
 .gap-note{font-size:var(--font-xs);color:var(--text-muted);margin-top:var(--space-2);}
+@media(max-width:700px){.gap-sel{width:100%}.gap-sel .cmp-sel{flex:1;min-width:0}.ch.gap-ch{height:300px;}}
 /* Selector de equipos en Evolución */
 .evo-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--space-2);margin-bottom:var(--space-4);padding:var(--space-3);border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);}
 .evo-pick[hidden]{display:none;}
@@ -333,18 +331,17 @@ td.best-cell .nb,.best-cell .plbl,.best-cell .pnv{color:var(--success)!important
       </div>
     </div>
     <div id="tab-graficos" class="section" role="tabpanel" tabindex="0" aria-labelledby="tbtn-graficos">
-      <div class="cc" style="margin-bottom:18px">
+      <div class="cc gap-card" id="gapCard" style="margin-bottom:18px">
         <div class="gap-head">
-          <div><div class="ctitle">Ventaja en puntos</div><div class="csub" id="gapSub">Diferencia de puntos entre dos franquicias, año a año</div></div>
+          <div><div class="gap-title" id="gapTitle">Ventaja en puntos</div><div class="csub" id="gapSub" style="margin-bottom:0"></div></div>
           <div class="gap-sel">
             <select class="cmp-sel" id="gapA" aria-label="Primera franquicia" onchange="renderGapChart();syncUrl()"></select>
             <span class="vs">vs</span>
             <select class="cmp-sel" id="gapB" aria-label="Segunda franquicia" onchange="renderGapChart();syncUrl()"></select>
           </div>
         </div>
-        <div class="gap-hero" id="gapHero"></div>
-        <div class="ch"><canvas id="cGap" role="img" aria-label="Evolución de la diferencia de puntos entre las dos franquicias elegidas"></canvas></div>
-        <div id="gapTable"></div>
+        <div class="ch gap-ch"><canvas id="cGap" role="img" aria-label="Puntos de las dos franquicias elegidas año a año"></canvas></div>
+        <div class="gap-note">El hueco entre las dos líneas es la ventaja de cada año. Tramo discontinuo: temporada en curso.</div>
       </div>
       <div class="cg" style="margin-bottom:18px">
         <div class="cc"><div class="ctitle">% Temporadas en playoffs</div><div class="csub">De todas las temporadas, cuántas terminaron en postseason — Top 15</div><div class="ch tall"><canvas id="cPOPct"></canvas></div></div>
@@ -512,7 +509,7 @@ const logoImgs={};
 function preloadLogos(){
   Object.entries(LOGO_IDS).forEach(([nombre,id])=>{
     const img=new Image(); img.crossOrigin='anonymous';
-    img.onload=()=>{ logoImgs[nombre]=img; if(chartsInited)[chartPO,chartCF,chartBubble].forEach(c=>c?.update('none')); };
+    img.onload=()=>{ logoImgs[nombre]=img; if(chartsInited)[chartPO,chartCF,chartBubble,chartGap].forEach(c=>c?.update('none')); };
     img.src=`https://a.espncdn.com/i/teamlogos/nba/500/${id}.png`;
   });
 }
@@ -908,61 +905,123 @@ function populateSelects(){
 // ── GRÁFICO: VENTAJA ENTRE DOS FRANQUICIAS ──────────────────────────────────
 const nick=n=>n.endsWith('Trail Blazers')?'Trail Blazers':n.split(' ').slice(-1)[0];
 const signed=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2);
+// Colores de equipo legibles sobre el fondo de la tarjeta (validados en claro y oscuro)
+const hexRgb=h=>{h=h.replace('#','');if(h.length===3)h=[...h].map(c=>c+c).join('');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16));};
+const rgbHex=a=>'#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+const relLum=([r,g,b])=>{const f=c=>{c/=255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b);};
+const contrastRgb=(a,b)=>{const [x,y]=[relLum(a),relLum(b)].sort((p,q)=>q-p);return (x+.05)/(y+.05);};
+function teamInk(hex,surface){
+  let c=hexRgb(hex); const s=hexRgb(surface);
+  for(let i=0;i<20&&relLum(c)<.09;i++) c=c.map(v=>v+(255-v)*.08);          // nada demasiado oscuro
+  const to=relLum(s)<.5?[255,255,255]:[0,0,0];
+  for(let i=0;i<20&&contrastRgb(c,s)<3;i++) c=c.map((v,k)=>v+(to[k]-v)*.12); // contraste 3:1 con el fondo
+  return rgbHex(c);
+}
+function pairInks(a,b,surface){
+  const ca=teamInk(TEAM_COLORS[a]?.[0]||'#888888',surface);
+  let cb=teamInk(TEAM_COLORS[b]?.[0]||'#888888',surface);
+  const dist=(x,y)=>{const p=hexRgb(x),q=hexRgb(y);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);};
+  if(dist(ca,cb)<90&&TEAM_COLORS[b]?.[1]) cb=teamInk(TEAM_COLORS[b][1],surface); // p. ej. Knicks vs 76ers
+  return [ca,cb];
+}
+const rgba=(hex,a)=>{const [r,g,b]=hexRgb(hex);return `rgba(${r},${g},${b},${a})`;};
+
+function gapHeadline(a,b,first,last){
+  const A=`los ${nick(a)}`, B=`los ${nick(b)}`;
+  if(Math.sign(first.d)!==Math.sign(last.d)&&last.d!==0)
+    return `${last.d>0?A:B} ya superan a ${last.d>0?B:A}`.replace(/^l/,'L');
+  const lead=last.d>=0?A:B, trail=last.d>=0?B:A;
+  const r=Math.abs(last.d)/Math.max(Math.abs(first.d),1e-9);
+  const how=r<.25?'casi ha desaparecido':r<=.6&&r>=.4?'se ha reducido a la mitad':r<.95?'se estrecha':r>1.05?'no deja de crecer':'se mantiene';
+  return `La ventaja de ${lead} sobre ${trail} ${how}`;
+}
+
 function renderGapChart(){
   const a=document.getElementById('gapA').value, b=document.getElementById('gapB').value;
-  const hero=document.getElementById('gapHero'), tbl=document.getElementById('gapTable');
+  const card=document.getElementById('gapCard');
   chartGap?.destroy(); chartGap=null;
   if(!a||!b||a===b){
-    hero.innerHTML='<span class="sc-sub">Elige dos franquicias distintas</span>'; tbl.innerHTML='';
-    return;
+    document.getElementById('gapTitle').textContent='Elige dos franquicias distintas';
+    document.getElementById('gapSub').textContent=''; card.style.background=''; return;
   }
   const pts=buildSnaps().snaps.map(s=>{
     const fa=s.data?.find(d=>d.nombre===a), fb=s.data?.find(d=>d.nombre===b);
     return fa&&fb?{year:s.year,live:!!s.live,a:fa.puntos,b:fb.puntos,d:fa.puntos-fb.puntos}:null;
   }).filter(Boolean);
-  if(!pts.length){ hero.innerHTML=''; tbl.innerHTML=''; return; }
-
+  if(!pts.length) return;
   const first=pts[0], last=pts[pts.length-1];
-  const leader=last.d>=0?nick(a):nick(b);
-  document.getElementById('gapSub').textContent=`Puntos de ${nick(a)} menos puntos de ${nick(b)}, de ${first.year} a hoy`;
-  hero.innerHTML=`<span class="sc-val">${Math.abs(last.d).toFixed(2)}</span>
-    <span class="sc-sub">puntos de ventaja de ${leader} hoy · ${signed(last.d-first.d)} desde ${first.year}</span>`;
 
-  const css=getComputedStyle(document.documentElement);
-  const v=n=>css.getPropertyValue(n).trim();
-  const accent=v('--accent'), muted=v('--text-muted'), text=v('--text'), surface=v('--surface'), border=v('--border');
-  const font={family:'Inter'};
+  const css=getComputedStyle(document.documentElement), v=n=>css.getPropertyValue(n).trim();
+  const surface=v('--surface'), text=v('--text'), muted=v('--text-muted'), border=v('--border');
+  const [ca,cb]=pairInks(a,b,surface);
 
-  // Etiquetas solo en el primer y el último punto
-  const endLabels={id:'gapEndLabels',afterDatasetsDraw(ch){
-    const m=ch.getDatasetMeta(0).data, {ctx}=ch;
-    ctx.save(); ctx.font='600 12px Inter'; ctx.fillStyle=text; ctx.textBaseline='bottom';
-    const last=m.length-1;
-    if(m[0]){ ctx.textAlign='left'; ctx.fillText(pts[0].d.toFixed(2),m[0].x+8,m[0].y-6); }
-    if(last>0){ ctx.textAlign='right'; ctx.fillText(pts[last].d.toFixed(2),m[last].x-8,m[last].y-6); }
+  document.getElementById('gapTitle').textContent=gapHeadline(a,b,first,last);
+  document.getElementById('gapSub').textContent=`Puntos del #aleggoritmo cada 1 de julio, de ${first.year} a hoy`;
+  card.style.background=`radial-gradient(90% 70% at 100% 0%,${rgba(ca,.10)},transparent 70%),radial-gradient(90% 70% at 0% 100%,${rgba(cb,.08)},transparent 70%),${surface}`;
+
+  const font='Inter';
+  const dash=ctx=>pts[ctx.p1DataIndex]?.live?[6,5]:undefined;
+  const line=(key,col,fill)=>({label:nick(key===`a`?a:b),data:pts.map(p=>+p[key].toFixed(2)),
+    borderColor:col,backgroundColor:col,borderWidth:3,tension:.35,
+    pointRadius:5,pointHoverRadius:7,pointBackgroundColor:col,pointBorderColor:surface,pointBorderWidth:2,
+    segment:{borderDash:dash},fill});
+
+  // Diferencia de cada año, en una pastilla dentro del hueco entre líneas
+  const gapPills={id:'gapPills',afterDatasetsDraw(ch){
+    const ma=ch.getDatasetMeta(0).data, mb=ch.getDatasetMeta(1).data, {ctx}=ch;
+    ctx.save(); ctx.font=`700 12px ${font}`; ctx.textAlign='center'; ctx.textBaseline='middle';
+    const narrow=ch.width<600;
+    pts.forEach((p,i)=>{
+      if(!ma[i]||!mb[i]) return;
+      if(narrow&&i!==0&&i!==pts.length-1) return;                         // en móvil, solo primera y última
+      const label=Math.abs(p.d).toFixed(1), w=ctx.measureText(label).width+14, h=20, col=p.d>=0?ca:cb;
+      const x=Math.max(ma[i].x,w/2+2), y=(ma[i].y+mb[i].y)/2;
+      ctx.fillStyle=surface; ctx.strokeStyle=col; ctx.lineWidth=1.5;
+      ctx.beginPath(); ctx.roundRect(x-w/2,y-h/2,w,h,10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle=text; ctx.fillText(label,x,y+.5);
+    });
+    ctx.restore();
+  }};
+  // Logo y nombre al final de cada línea
+  const endLogos={id:'gapLogos',afterDatasetsDraw(ch){
+    const {ctx}=ch, sz=30;
+    const ends=[[a,ch.getDatasetMeta(0).data.at(-1),ca],[b,ch.getDatasetMeta(1).data.at(-1),cb]].filter(e=>e[1]);
+    if(ends.length===2&&Math.abs(ends[0][1].y-ends[1][1].y)<sz+8){            // separa si están muy juntos
+      const mid=(ends[0][1].y+ends[1][1].y)/2, up=ends[0][1].y<=ends[1][1].y?0:1;
+      ends[up].y=mid-(sz+8)/2; ends[1-up].y=mid+(sz+8)/2;
+    }
+    ctx.save(); ctx.font=`600 12px ${font}`; ctx.textBaseline='middle'; ctx.textAlign='left';
+    ends.forEach(e=>{
+      const [n,pt,col]=e, x=pt.x+14, y=e.y??pt.y, img=logoImgs[n];
+      if(img) ctx.drawImage(img,x,y-sz/2,sz,sz);
+      else{ ctx.fillStyle=col; ctx.beginPath(); ctx.arc(x+sz/2,y,sz/2,0,Math.PI*2); ctx.fill(); }
+      ctx.fillStyle=text; ctx.fillText(nick(n),x+sz+6,y);
+    });
     ctx.restore();
   }};
 
+  const pad=Math.max(Math.abs(first.d),Math.abs(last.d),10)*.35;
+  const all=pts.flatMap(p=>[p.a,p.b]);
   chartGap=new Chart(document.getElementById('cGap'),{type:'line',
-    data:{labels:pts.map(p=>p.live?`${p.year}*`:String(p.year)),
-      datasets:[{data:pts.map(p=>+p.d.toFixed(2)),borderColor:accent,backgroundColor:accent,borderWidth:2,
-        pointRadius:4,pointHoverRadius:6,pointBorderColor:surface,pointBorderWidth:2,tension:0,
-        segment:{borderDash:ctx=>pts[ctx.p1DataIndex]?.live?[5,4]:undefined}}]},
-    options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:24,left:4,right:16}},
+    data:{labels:pts.map(p=>String(p.year)),datasets:[
+      line('a',ca,{target:1,above:rgba(ca,.20),below:rgba(cb,.20)}),
+      line('b',cb,false)]},
+    options:{responsive:true,maintainAspectRatio:false,
+      layout:{padding:{top:16,right:window.innerWidth<700?96:130,left:8,bottom:4}},
       interaction:{mode:'index',intersect:false},
-      plugins:{legend:{display:false},tooltip:{titleFont:font,bodyFont:font,callbacks:{
-        title:i=>{const p=pts[i[0].dataIndex];return p.live?`${p.year} · temporada en curso`:`${p.year} · 1 de julio`;},
-        label:i=>{const p=pts[i.dataIndex];return [`Diferencia: ${signed(p.d)}`,`${nick(a)}: ${p.a.toFixed(2)}`,`${nick(b)}: ${p.b.toFixed(2)}`];}
-      }}},
-      scales:{x:{grid:{display:false},ticks:{color:muted,font:{...font,size:12}}},
-        y:{beginAtZero:true,grid:{color:border},border:{display:false},ticks:{color:muted,font:{...font,size:11}}}}},
-    plugins:[endLabels]});
-
-  tbl.innerHTML=`<table class="gap-table"><thead><tr><th scope="col">Año</th><th scope="col">${nick(a)}</th><th scope="col">${nick(b)}</th><th scope="col">Diferencia</th></tr></thead><tbody>`+
-    pts.map(p=>`<tr><td>${p.year}${p.live?'*':''}</td><td>${p.a.toFixed(2)}</td><td>${p.b.toFixed(2)}</td><td>${signed(p.d)}</td></tr>`).join('')+
-    `</tbody></table><div class="gap-note">Cada año, datos a 1 de julio. * Temporada en curso: se actualiza a diario.</div>`;
+      plugins:{legend:{display:false},tooltip:{usePointStyle:true,boxPadding:4,padding:10,
+        titleFont:{family:font,weight:'700'},bodyFont:{family:font},footerFont:{family:font,weight:'600'},
+        callbacks:{
+          title:i=>{const p=pts[i[0].dataIndex];return p.live?`${p.year} · temporada en curso`:`${p.year} · 1 de julio`;},
+          label:i=>` ${i.dataset.label}: ${i.parsed.y.toFixed(2)}`,
+          footer:i=>{const p=pts[i[0].dataIndex];return `Ventaja ${p.d>=0?nick(a):nick(b)}: ${Math.abs(p.d).toFixed(2)}`;}
+        }}},
+      scales:{
+        x:{grid:{display:false},border:{color:border},ticks:{color:muted,font:{family:font,size:13,weight:'600'},maxRotation:0,autoSkip:false,
+          callback:function(val){const l=this.getLabelForValue(val);return this.chart.width<600?`'${l.slice(2)}`:l;}}},
+        y:{display:false,min:Math.min(...all)-pad,max:Math.max(...all)+pad}}},
+    plugins:[gapPills,endLogos]});
 }
-
 const CMP_BLOCKS=[
   {title:null,                     keys:['puntos','pts_ano']},
   {title:'Playoffs',               keys:['champ','finals','conf_fin','conf_sf','primera_ronda','play_in','tot_po','anos_po','pct_po','GAMES','WINS','LOSES','W-L%']},
