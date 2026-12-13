@@ -1,6 +1,41 @@
 {
   "snapshots": [
     {
+      "year": 2021,
+      "data": [
+        {"nombre": "Los Angeles Lakers",      "puntos": 740.92, "rank": 1},
+        {"nombre": "Boston Celtics",           "puntos": 678.10, "rank": 2},
+        {"nombre": "Philadelphia 76ers",       "puntos": 433.05, "rank": 3},
+        {"nombre": "Golden State Warriors",    "puntos": 355.74, "rank": 4},
+        {"nombre": "San Antonio Spurs",        "puntos": 355.01, "rank": 5},
+        {"nombre": "New York Knicks",          "puntos": 319.16, "rank": 6},
+        {"nombre": "Atlanta Hawks",            "puntos": 308.84, "rank": 7},
+        {"nombre": "Detroit Pistons",          "puntos": 306.56, "rank": 8},
+        {"nombre": "Chicago Bulls",            "puntos": 301.25, "rank": 9},
+        {"nombre": "Milwaukee Bucks",          "puntos": 249.96, "rank": 10},
+        {"nombre": "Houston Rockets",          "puntos": 242.35, "rank": 11},
+        {"nombre": "Oklahoma City Thunder",    "puntos": 240.36, "rank": 12},
+        {"nombre": "Phoenix Suns",             "puntos": 224.16, "rank": 13},
+        {"nombre": "Portland Trail Blazers",   "puntos": 209.95, "rank": 14},
+        {"nombre": "Utah Jazz",                "puntos": 208.93, "rank": 15},
+        {"nombre": "Sacramento Kings",         "puntos": 194.68, "rank": 16},
+        {"nombre": "Miami Heat",               "puntos": 185.07, "rank": 17},
+        {"nombre": "Washington Wizards",       "puntos": 181.14, "rank": 18},
+        {"nombre": "Cleveland Cavaliers",      "puntos": 158.19, "rank": 19},
+        {"nombre": "Indiana Pacers",           "puntos": 145.12, "rank": 20},
+        {"nombre": "Dallas Mavericks",         "puntos": 144.55, "rank": 21},
+        {"nombre": "Denver Nuggets",           "puntos": 135.74, "rank": 22},
+        {"nombre": "Orlando Magic",            "puntos":  98.35, "rank": 23},
+        {"nombre": "Brooklyn Nets",            "puntos":  93.61, "rank": 24},
+        {"nombre": "Toronto Raptors",          "puntos":  85.82, "rank": 25},
+        {"nombre": "Los Angeles Clippers",     "puntos":  79.64, "rank": 26},
+        {"nombre": "Charlotte Hornets",        "puntos":  51.32, "rank": 27},
+        {"nombre": "Memphis Grizzlies",        "puntos":  45.96, "rank": 28},
+        {"nombre": "New Orleans Pelicans",     "puntos":  35.39, "rank": 29},
+        {"nombre": "Minnesota Timberwolves",   "puntos":  34.76, "rank": 30}
+      ]
+    },
+    {
       "year": 2022,
       "data": [
         {"nombre": "Los Angeles Lakers",      "puntos": 740.74, "rank": 1},
