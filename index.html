@@ -968,7 +968,8 @@ function renderTable(data){
         if(d.d_jul_pts==null) return `<td class="nb${sc(c.key)}">—</td>`;
         const p=d.d_jul_pts, r=d.d_jul_rank||0;
         const rk=r>0?`<span class="up" title="Sube ${r} ${r>1?'puestos':'puesto'}">▲${r}</span>`:r<0?`<span class="dn" title="Baja ${-r} ${r<-1?'puestos':'puesto'}">▼${-r}</span>`:`<span class="eq" title="Mismo puesto">=</span>`;
-        return `<td class="nb${sc(c.key)}"><span class="djul">${p>0?'+':''}${fmtN(p)}${rk}</span></td>`;
+        const pt=Math.abs(p)<0.05?fmtN(0):(p>0?'+':'')+fmtN(p); // sin «-0,0»
+        return `<td class="nb${sc(c.key)}"><span class="djul">${pt}${rk}</span></td>`;
       }
       const raw=c.calc?c.calc(d):d[c.key], val=c.fmt?c.fmt(raw):raw;
       const isNum=typeof raw==='number'||c.calc!=null;
