@@ -8,7 +8,7 @@
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>¿Cuál es la mejor franquicia de la historia de la NBA? · #aleggoritmo</title>
+<title>¿Cuál es la mejor franquicia de la historia de la NBA? · Ranking histórico</title>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1DPQCDCPM1"></script>
 <script>
@@ -18,15 +18,22 @@
   gtag('config', 'G-1DPQCDCPM1');
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<meta name="description" content="Ranking histórico de las 30 franquicias NBA basado en un sistema propio de puntuación: anillos, finales, playoffs, premios y temporada regular. Por #aleggoritmo.">
+<meta name="description" content="Ranking histórico de las 30 franquicias NBA basado en un sistema propio de puntuación: anillos, finales, playoffs, premios y temporada regular. Por Alejandro Gaitán.">
 <link rel="canonical" href="https://mejor-franquicia-nba.alejandroggo.com/">
 <meta property="og:title" content="¿Cuál es la mejor franquicia de la historia de la NBA?">
 <meta property="og:description" content="Ranking histórico de las 30 franquicias NBA con sistema propio de puntuación. Compara franquicias y analiza su trayectoria.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mejor-franquicia-nba.alejandroggo.com/">
-<meta property="og:site_name" content="#aleggoritmo">
+<meta property="og:site_name" content="Alejandro Gaitán · La otra NBA">
 <meta property="og:locale" content="es_ES">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://mejor-franquicia-nba.alejandroggo.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="¿Cuál es la mejor franquicia de la historia de la NBA? Ranking histórico de las 30 franquicias">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mejor-franquicia-nba.alejandroggo.com/og-image.png">
+<meta name="twitter:image:alt" content="¿Cuál es la mejor franquicia de la historia de la NBA? Ranking histórico de las 30 franquicias">
 <meta name="twitter:title" content="¿Cuál es la mejor franquicia de la historia de la NBA?">
 <meta name="twitter:description" content="Ranking histórico de las 30 franquicias NBA con sistema propio de puntuación. Compara franquicias y analiza su trayectoria.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,13 +79,13 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple
 ::-webkit-scrollbar-track{background:var(--bg);}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:var(--radius-full);}
 /* === HEADER === */
-header{background:var(--surface);padding:var(--space-12) var(--space-10) var(--space-8);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
-header::after{content:'NBA';position:absolute;right:-8px;top:-28px;font-family:'Bebas Neue',sans-serif;font-size:280px;color:var(--accent-glow);pointer-events:none;line-height:1;}
+header{background:var(--surface);padding:var(--space-8) var(--space-10) var(--space-6);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+header::after{content:'NBA';position:absolute;right:-8px;top:-24px;font-family:'Bebas Neue',sans-serif;font-size:200px;color:var(--accent-glow);pointer-events:none;line-height:1;}
 .h-top{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-5);}
-.h-eye{font-size:var(--font-xs);letter-spacing:4px;text-transform:uppercase;color:var(--accent);opacity:.5;margin-bottom:var(--space-3);}
-h1,.ag-hero{font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,7vw,88px);line-height:.9;letter-spacing:1px;color:var(--text);}
+.h-eye{font-size:var(--font-xs);letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:var(--space-2);}
+h1,.ag-hero{font-family:'Bebas Neue',sans-serif;font-size:clamp(34px,5vw,64px);line-height:.95;letter-spacing:1px;color:var(--text);}
 h1 em,.ag-hero em{font-style:normal;opacity:.28;}
-.h-meta{margin-top:var(--space-3);color:var(--text-muted);font-size:var(--font-sm);font-weight:400;}
+.h-meta{margin-top:var(--space-2);color:var(--text-muted);font-size:var(--font-sm);font-weight:400;}
 .h-meta b{color:var(--text);font-weight:600;}
 #ag-data-badge{display:inline-flex;align-items:center;padding:2px var(--space-2);border-radius:var(--radius-full);background:var(--surface-2);color:var(--text-muted);font-size:var(--font-xs);font-weight:500;letter-spacing:.3px;margin-left:var(--space-2);vertical-align:middle;}
 /* === BUTTONS === */
@@ -94,14 +101,16 @@ h1 em,.ag-hero em{font-style:normal;opacity:.28;}
 .tab{padding:var(--space-3) var(--space-5);font-size:var(--font-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border:none;border-bottom:2px solid transparent;color:var(--text-muted);background:none;transition:all var(--transition);}
 .tab:hover{color:var(--text);}.tab.active{color:var(--accent);border-bottom-color:var(--accent);}
 /* === MAIN === */
-main{padding:var(--space-8) var(--space-10);}.section{display:none;}.section.active{display:block;}
+main{padding:var(--space-6) var(--space-10) var(--space-8);}.section{display:none;}.section.active{display:block;}
 /* === STAT CARDS === */
-.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--space-3);margin-bottom:var(--space-8);}
-.sc{background:var(--surface);border:1px solid var(--border);border-left-width:3px;padding:var(--space-4) var(--space-5);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);}
-.sc-lbl{font-size:var(--font-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--space-2);}
+.stats-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3);margin-bottom:var(--space-5);}
+.sc{background:var(--surface);border:1px solid var(--border);border-left-width:3px;padding:var(--space-3) var(--space-4);min-width:0;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);}
+.sc-lbl{font-size:var(--font-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--space-1);}
 .sc-body{display:flex;align-items:center;gap:var(--space-3);}
-.sc-logo{width:46px;height:46px;object-fit:contain;flex-shrink:0;}
-.sc-val{font-family:'Bebas Neue',sans-serif;font-size:34px;line-height:1;}
+.sc-logo{width:36px;height:36px;object-fit:contain;flex-shrink:0;}
+.sc-logos{display:flex;gap:4px;flex-shrink:0;}
+.sc-logos.multi .sc-logo{width:28px;height:28px;}
+.sc-val{font-family:'Bebas Neue',sans-serif;font-size:28px;line-height:1;}
 .sc-sub{font-size:var(--font-xs);color:var(--text-muted);margin-top:var(--space-1);}
 .conf-sep{color:var(--text-muted);margin:0 var(--space-3);font-size:20px;line-height:1;align-self:center;opacity:.6;}
 /* === FILTER BUTTONS === */
@@ -121,6 +130,8 @@ main{padding:var(--space-8) var(--space-10);}.section{display:none;}.section.act
 .cf-toggle-arrow.closed{transform:rotate(-90deg);}
 .cf-bar{display:flex;gap:var(--space-2);flex-wrap:wrap;padding:var(--space-4);align-items:flex-start;row-gap:var(--space-3);}
 .cf-bar.cf-hidden{display:none;}
+.cf-wrap:has(.cf-hidden) .cf-toggle{border-bottom:none;}
+.cf-count{font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--text-muted);margin-left:var(--space-2);}
 .cf-grp{display:flex;gap:var(--space-2);flex-wrap:wrap;align-items:center;}
 .cf-glbl{font-size:var(--font-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);padding:0 var(--space-1) 0 2px;font-weight:700;flex-shrink:0;}
 .ctog{padding:var(--space-2) var(--space-4);font-size:var(--font-xs);cursor:pointer;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);font-family:inherit;border-radius:var(--radius-md);transition:all var(--transition);}
@@ -259,6 +270,17 @@ td.best-cell .nb,.best-cell .plbl,.best-cell .pnv{color:var(--success)!important
 /* === RESPONSIVE === */
 @media(max-width:700px){
   header,main,.ag-footer{padding:var(--space-5) var(--space-4);}
+  header{padding-top:var(--space-4);padding-bottom:var(--space-4);}
+  header::after{display:none;}
+  .h-eye{letter-spacing:1px;font-size:10px;}
+  #themeBtn{padding:var(--space-2);}
+  .stats-bar{gap:var(--space-2);margin-bottom:var(--space-4);}
+  .sc{padding:var(--space-2) var(--space-3);}
+  .sc-lbl{font-size:9px;letter-spacing:.04em;line-height:1.25;min-height:2.5em;}
+  .sc-body{flex-direction:column;align-items:flex-start;gap:var(--space-1);}
+  .sc-logo{width:24px;height:24px;}.sc-logos.multi .sc-logo{width:20px;height:20px;}
+  .sc-val{font-size:22px;}
+  .sc-sub{font-size:10px;line-height:1.3;overflow-wrap:anywhere;}
   .ag-footer{grid-template-columns:1fr;gap:var(--space-4);}
   .ag-footer-meta{text-align:left;}
   .tabs{padding:0 var(--space-3);}
@@ -274,8 +296,8 @@ td.best-cell .nb,.best-cell .plbl,.best-cell .pnv{color:var(--success)!important
 <header>
   <div class="h-top">
     <div>
-      <div class="h-eye">#aleggoritmo · Sistema propio de puntuación</div>
-      <h1 class="ag-hero"><em>¿Cuál es la</em><br>mejor franquicia<br><em>de la historia de la </em>NBA<em>?</em></h1>
+      <div class="h-eye">Ranking histórico · Sistema propio de puntuación</div>
+      <h1 class="ag-hero"><em>¿Cuál es la</em> mejor franquicia<br><em>de la historia de la </em>NBA<em>?</em></h1>
       <p class="h-meta" id="headerMeta">Cargando datos…</p>
     </div>
     <button class="h-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Cambiar a modo oscuro">Tema</button>
@@ -294,9 +316,9 @@ td.best-cell .nb,.best-cell .plbl,.best-cell .pnv{color:var(--success)!important
       <div class="stats-bar" id="statsBar"></div>
       <div class="cf-wrap">
         <button class="cf-toggle" onclick="toggleColFilter()" aria-expanded="false" aria-controls="colFilterBar">
-          <span>Columnas</span><span class="cf-toggle-arrow" id="cfArrow" aria-hidden="true">▼</span>
+          <span>Columnas <span class="cf-count" id="cfCount"></span></span><span class="cf-toggle-arrow closed" id="cfArrow" aria-hidden="true">▼</span>
         </button>
-        <div class="cf-bar" id="colFilterBar"></div>
+        <div class="cf-bar cf-hidden" id="colFilterBar"></div>
       </div>
       <!-- Edit 13: bloque de texto TBD -->
       <div id="textBlockTop" style="display:none"></div>
@@ -373,7 +395,7 @@ td.best-cell .nb,.best-cell .plbl,.best-cell .pnv{color:var(--success)!important
       </div>
       <div class="cc" id="raceCard" style="margin-bottom:18px">
         <div class="ov-head">
-          <div><div class="ov-title">La carrera</div><div class="csub" style="margin-bottom:0">Puesto de las 30 franquicias cada 1 de julio. Pasa el ratón por una línea para seguir a un equipo; haz clic para fijarlo.</div></div>
+          <div><div class="ov-title">La carrera</div><div class="csub" style="margin-bottom:0">Puesto de las 30 franquicias cada 1 de julio y hoy (tramo discontinuo). Pasa el ratón por una línea para seguir a un equipo; haz clic para fijarlo.</div></div>
           <button type="button" class="cbtn" id="raceClear" onclick="clearRace()" hidden>Quitar destacados</button>
         </div>
         <div class="race-ch" id="raceWrap"><canvas id="cRace" role="img" aria-label="Puesto de cada franquicia año a año. Los adelantamientos aparecen listados encima."></canvas></div>
@@ -390,7 +412,7 @@ td.best-cell .nb,.best-cell .plbl,.best-cell .pnv{color:var(--success)!important
     <div id="tab-evolucion" class="section" role="tabpanel" tabindex="0" aria-labelledby="tbtn-evolucion">
       <div class="info-block" style="margin-bottom:14px">
         <div class="info-title">Evolución histórica</div>
-        <span>Datos a <b>1 de julio</b> de cada año, al cierre de la temporada.</span>
+        <span>Datos a <b>1 de julio</b> de cada año, al cierre de la temporada. La columna <b>Hoy</b> es la temporada en curso.</span>
       </div>
       <div id="evoFilters" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;align-items:center"></div>
       <div id="evoPick" class="evo-pick" hidden></div>
@@ -504,6 +526,15 @@ const COLUMNS = [
   {key:'A-STAR',         label:'All Stars',            fmt:v=>v??'—',                    always:false,on:false, group:'awards'},
   {key:'A-NBA',          label:'All NBAs',             fmt:v=>v??'—',                    always:false,on:false, group:'awards'},
 ];
+// Qué significa «mejor» en cada columna. Por defecto, más es mejor.
+// 'low': menos es mejor (temporadas por debajo del 20 % de victorias).
+// 'none': volumen sin juicio de valor (partidos, derrotas, temporadas): dependen
+// sobre todo de los años que lleva la franquicia, así que ni se pintan ni cuentan como duelo.
+const BETTER={pct_menos20:'low', loses:'none', LOSES:'none', games:'none', GAMES:'none', anos:'none'};
+COLUMNS.forEach(c=>{ c.better=BETTER[c.key]||'high'; });
+const numOf=(c,d)=>{ const v=c.calc?c.calc(d):d[c.key]; return (v==null||v==='—'||v==='–')?0:(parseFloat(v)||0); };
+// Compara dos valores según el sentido de la columna: 1 si gana a, -1 si gana b, 0 si empate o neutra
+const duel=(c,a,b)=>c.better==='none'||a===b?0:((c.better==='low'?a<b:a>b)?1:-1);
 
 // ── CONFERENCIAS & DIVISIONES ───────────────────────────────────────────────
 const CONFERENCES = {
@@ -628,7 +659,7 @@ function buildStats() {
     <div class="sc" style="border-left-color:${tcol(c.team)}">
       <div class="sc-lbl">${c.label}</div>
       <div class="sc-body">
-        <div style="display:flex;gap:4px;flex-shrink:0">${(c.teams||[c.team]).map(n=>`<img class="sc-logo" src="${logo(n)}" alt="" onerror="this.style.display='none'" style="width:${(c.teams&&c.teams.length>1)?32:46}px;height:${(c.teams&&c.teams.length>1)?32:46}px">`).join('')}</div>
+        <div class="sc-logos${(c.teams&&c.teams.length>1)?' multi':''}">${(c.teams||[c.team]).map(n=>`<img class="sc-logo" src="${logo(n)}" alt="" onerror="this.style.display='none'">`).join('')}</div>
         <div>
           <div class="sc-val" style="color:${tcol(c.team)}">${c.val}</div>
           <div class="sc-sub">${c.sub}</div>
@@ -665,7 +696,7 @@ function buildColFilters() {
       const btn=document.createElement('button');
       btn.className='ctog'+(col.on?' on':'');
       btn.textContent=col.label;
-      btn.onclick=()=>{ col.on=!col.on; btn.classList.toggle('on',col.on); renderTable(getCurrentData()); };
+      btn.onclick=()=>{ col.on=!col.on; btn.classList.toggle('on',col.on); renderTable(getCurrentData()); updateColCount(); };
       wrap.appendChild(btn);
       colToggleBtns.push({btn,col});
     });
@@ -673,12 +704,14 @@ function buildColFilters() {
   });
   document.getElementById('resetColBtn').onclick=()=>{
     colToggleBtns.forEach(({btn,col})=>{ col.on=COL_DEFAULTS[col.key]; btn.classList.toggle('on',col.on); });
-    renderTable(getCurrentData());
+    renderTable(getCurrentData()); updateColCount();
   };
-  if(window.innerWidth<=700){
-    bar.classList.add('cf-hidden');
-    document.getElementById('cfArrow').classList.add('closed');
-  }
+  updateColCount();
+}
+// Resumen en el botón del panel (cerrado por defecto): «13 de 32 visibles»
+function updateColCount(){
+  const opt=COLUMNS.filter(c=>!c.always);
+  document.getElementById('cfCount').textContent=`· ${opt.filter(c=>c.on).length} de ${opt.length} visibles`;
 }
 
 // ── SCROLL SYNC ─────────────────────────────────────────────────────────────
@@ -772,17 +805,20 @@ function filterTable(){ renderTable(getCurrentData()); }
 function renderTable(data){
   const vis=COLUMNS.filter(c=>c.always||c.on);
   const maxPts=Math.max(...DB.franquicias.map(d=>parseFloat(d.puntos)||0));
-  // Máximos para marcar el mejor de cada columna
-  const colMax={};
-  COLUMNS.filter(c=>!['rank','nombre'].includes(c.key)).forEach(c=>{
-    const vals=DB.franquicias.filter(d=>!d.extinta).map(d=>parseFloat(c.calc?c.calc(d):d[c.key])||0).filter(v=>v>0);
-    if(vals.length) colMax[c.key]=Math.max(...vals);
+  // Mejor valor de cada columna según su sentido (más es mejor / menos es mejor / neutra)
+  const active=DB.franquicias.filter(d=>!d.extinta), colBest={};
+  COLUMNS.filter(c=>!['rank','nombre'].includes(c.key)&&c.better!=='none').forEach(c=>{
+    const vals=active.map(d=>numOf(c,d));
+    if(c.better==='low'){
+      const m=Math.min(...vals);
+      // Si muchos empatan en el mínimo (p. ej. diez equipos con 0), no destaca nadie
+      if(vals.filter(v=>Math.abs(v-m)<1e-4).length<=3) colBest[c.key]=m;
+    } else {
+      const pos=vals.filter(v=>v>0);
+      if(pos.length) colBest[c.key]=Math.max(...pos);
+    }
   });
-  const isBest=(c,d)=>{
-    if(d.extinta) return false;
-    const v=parseFloat(c.calc?c.calc(d):d[c.key])||0;
-    return colMax[c.key]!==undefined&&v>0&&v>=colMax[c.key]-0.0001;
-  };
+  const isBest=(c,d)=>!d.extinta&&colBest[c.key]!==undefined&&Math.abs(numOf(c,d)-colBest[c.key])<1e-4;
   // Separadores: última columna visible de cada grupo antes de un cambio de grupo
   const sepKeys=new Set(['pts_ano']);
   for(let i=0;i<vis.length-1;i++){
@@ -819,7 +855,7 @@ function selectRow(el,nombre){
 }
 
 function sortBy(key){
-  if(sortKey===key) sortAsc=!sortAsc; else{sortKey=key;sortAsc=key==='rank';}
+  if(sortKey===key) sortAsc=!sortAsc; else{sortKey=key;sortAsc=key==='rank'||COLUMNS.find(c=>c.key===key)?.better==='low';}
   const col=COLUMNS.find(c=>c.key===key);
   DB.franquicias.sort((a,b)=>{
     const av=col?.calc?col.calc(a):a[key], bv=col?.calc?col.calc(b):b[key];
@@ -914,7 +950,7 @@ function renderGapChart(){
   const [ca,cb]=pairInks(a,b,surface);
 
   document.getElementById('gapTitle').textContent=gapHeadline(a,b,first,last);
-  document.getElementById('gapSub').textContent=`Puntos del #aleggoritmo cada 1 de julio, de ${first.year} a hoy`;
+  document.getElementById('gapSub').textContent=`Puntos de cada franquicia el 1 de julio de cada año, de ${first.year} a hoy`;
   card.style.background=`radial-gradient(90% 70% at 100% 0%,${rgba(ca,.10)},transparent 70%),radial-gradient(90% 70% at 0% 100%,${rgba(cb,.08)},transparent 70%),${surface}`;
 
   const font='Inter,system-ui,-apple-system,sans-serif';
@@ -961,7 +997,7 @@ function renderGapChart(){
   const pad=Math.max(Math.abs(first.d),Math.abs(last.d),10)*.35;
   const all=pts.flatMap(p=>[p.a,p.b]);
   chartGap=new Chart(document.getElementById('cGap'),{type:'line',
-    data:{labels:pts.map(p=>String(p.year)),datasets:[
+    data:{labels:pts.map(p=>p.live?LIVE_LABEL:String(p.year)),datasets:[
       line('a',ca,{target:1,above:rgba(ca,.20),below:rgba(cb,.20)}),
       line('b',cb,false)]},
     options:{responsive:true,maintainAspectRatio:false,
@@ -970,13 +1006,13 @@ function renderGapChart(){
       plugins:{legend:{display:false},tooltip:{usePointStyle:true,boxPadding:4,padding:10,
         titleFont:{family:font,weight:'700'},bodyFont:{family:font},footerFont:{family:font,weight:'600'},
         callbacks:{
-          title:i=>{const p=pts[i[0].dataIndex];return p.live?`${p.year} · temporada en curso`:`${p.year} · 1 de julio`;},
+          title:i=>{const p=pts[i[0].dataIndex];return p.live?`Hoy (${liveDate()}) · temporada en curso`:`1 de julio de ${p.year}`;},
           label:i=>` ${i.dataset.label}: ${i.parsed.y.toFixed(2)}`,
           footer:i=>{const p=pts[i[0].dataIndex];return `Ventaja ${p.d>=0?nick(a):nick(b)}: ${Math.abs(p.d).toFixed(2)}`;}
         }}},
       scales:{
         x:{grid:{display:false},border:{color:border},ticks:{color:muted,font:{family:font,size:13,weight:'600'},maxRotation:0,autoSkip:false,
-          callback:function(val){const l=this.getLabelForValue(val);return this.chart.width<600?`'${l.slice(2)}`:l;}}},
+          callback:function(val){const l=this.getLabelForValue(val);return this.chart.width<600?shortTick(l):l;}}},
         y:{display:false,min:Math.min(...all)-pad,max:Math.max(...all)+pad}}},
     plugins:[gapPills,endLogos]});
 }
@@ -1029,7 +1065,8 @@ function renderRace(){
   const ink=Object.fromEntries(teams.map(n=>[n,teamInk(TEAM_COLORS[n]?.[0]||'#888888',surface)]));
   const rk=n=>snaps.map(s=>s.data.find(d=>d.nombre===n)?.rank??null);
   const ds=teams.map(n=>({label:n,data:rk(n),borderColor:rgba(ink[n],.55),backgroundColor:ink[n],borderWidth:2.5,tension:.3,
-    pointRadius:3,pointHoverRadius:5,pointBackgroundColor:ink[n],pointBorderColor:surface,pointBorderWidth:1.5,spanGaps:false}));
+    pointRadius:3,pointHoverRadius:5,pointBackgroundColor:ink[n],pointBorderColor:surface,pointBorderWidth:1.5,spanGaps:false,
+    segment:{borderDash:ctx=>snaps[ctx.p1DataIndex]?.live?[5,4]:undefined}}));
 
   const focused=()=>{const s=new Set(racePinned); if(raceHover) s.add(raceHover); return s;};
   raceApply=()=>{
@@ -1061,7 +1098,7 @@ function renderRace(){
   }};
   const near=(e,els)=>{ if(!els.length||e.type==='mouseout') return null; const el=els[0].element;
     return Math.hypot(el.x-e.x,el.y-e.y)<22?ds[els[0].datasetIndex].label:null; };
-  chartRace=new Chart(document.getElementById('cRace'),{type:'line',data:{labels:years.map(String),datasets:ds},
+  chartRace=new Chart(document.getElementById('cRace'),{type:'line',data:{labels:snaps.map(snapLabel),datasets:ds},
     options:{responsive:true,maintainAspectRatio:false,animation:false,
       layout:{padding:{top:8,bottom:4,left:narrow?6:44,right:narrow?116:112}},
       interaction:{mode:'nearest',intersect:false},
@@ -1069,9 +1106,9 @@ function renderRace(){
       onClick:(e,els)=>{const n=near(e,els); if(!n) return; racePinned.has(n)?racePinned.delete(n):racePinned.add(n); raceApply();},
       plugins:{legend:{display:false},tooltip:{filter:i=>focused().has(i.dataset.label)||!focused().size,usePointStyle:true,padding:10,
         titleFont:{family:font,weight:'700'},bodyFont:{family:font},
-        callbacks:{title:i=>i[0].dataset.label,label:i=>` ${i.label}: ${ord(i.parsed.y)}`}}},
+        callbacks:{title:i=>i[0].dataset.label,label:i=>` ${i.label===LIVE_LABEL?`Hoy (${liveDate()})`:i.label}: ${ord(i.parsed.y)}`}}},
       scales:{x:{offset:true,grid:{color:rgba(border,.5)},border:{display:false},ticks:{color:muted,font:{family:font,size:13,weight:'600'},maxRotation:0,autoSkip:false,
-          callback:function(val){const l=this.getLabelForValue(val);return this.chart.width<600?`'${l.slice(2)}`:l;}}},
+          callback:function(val){const l=this.getLabelForValue(val);return this.chart.width<600?shortTick(l):l;}}},
         y:{display:false,reverse:true,min:.5,max:teams.length+.5}}},
     plugins:[ends]});
   raceApply();
@@ -1094,10 +1131,9 @@ function updateCompare(){
   const fullHex=h=>(h.length===4?'#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3]:h);
   const hexAlpha=(h,a)=>{const f=fullHex(h);const r=parseInt(f.slice(1,3),16),g=parseInt(f.slice(3,5),16),b=parseInt(f.slice(5,7),16);return `rgba(${r},${g},${b},${a})`;};
   const c1=fullHex(tc(t1.nombre)), c2=fullHex(tc(t2.nombre));
-  const toNum=v=>(!v||v==='—'||v==='–')?0:(parseFloat(v)||0);
   const rankOf=(col,team)=>{
-    const vals=[...DB.franquicias].filter(d=>!d.extinta).map(d=>({n:d.nombre,v:toNum(col.calc?col.calc(d):d[col.key])}));
-    vals.sort((a,b)=>b.v-a.v);
+    const vals=[...DB.franquicias].filter(d=>!d.extinta).map(d=>({n:d.nombre,v:numOf(col,d)}));
+    vals.sort((a,b)=>col.better==='low'?a.v-b.v:b.v-a.v);
     const pos=vals.findIndex(x=>x.n===team.nombre)+1;
     return pos||'—';
   };
@@ -1105,9 +1141,9 @@ function updateCompare(){
   const makeRows=keys=>keys.map(key=>{
     const f=COLUMNS.find(c=>c.key===key); if(!f) return '';
     const v1=f.calc?f.calc(t1):t1[key], v2=f.calc?f.calc(t2):t2[key];
-    const n1=toNum(v1),n2=toNum(v2);
-    const w1=n1!==n2?(n1>n2?'win':'lose'):'';
-    const w2=n1!==n2?(n2>n1?'win':'lose'):'';
+    const r=duel(f,numOf(f,t1),numOf(f,t2));
+    const w1=r>0?'win':r<0?'lose':'';
+    const w2=r<0?'win':r>0?'lose':'';
     const r1=rankOf(f,t1), r2=rankOf(f,t2);
     return `<div class="crow">
       <span class="cv l ${w1}" ${w1==='win'?'style="color:var(--pos)"':''}>${f.fmt?f.fmt(v1):v1??'—'}${r1!=='—'?rnk(r1):''}</span>
@@ -1119,8 +1155,8 @@ function updateCompare(){
   let d1=0,d2=0;
   CMP_BLOCKS.forEach(b=>b.keys.forEach(key=>{
     const f=COLUMNS.find(c=>c.key===key); if(!f) return;
-    const n1=toNum(f.calc?f.calc(t1):t1[key]), n2=toNum(f.calc?f.calc(t2):t2[key]);
-    if(n1>n2) d1++; else if(n2>n1) d2++;
+    const r=duel(f,numOf(f,t1),numOf(f,t2));
+    if(r>0) d1++; else if(r<0) d2++;
   }));
   const makeBlock=b=>`
     <div style="margin-bottom:14px">
@@ -1256,7 +1292,15 @@ function syncUrl(){
 // ── TEMPORADAS ───────────────────────────────────────────────────────────────
 // La temporada en curso viene en vivo de rankings.json y se etiqueta con el año
 // en que termina: de julio a diciembre ya cuenta como el año siguiente.
+// El año solo sirve de clave interna: a la vista, la foto en vivo se llama «Hoy».
 function seasonYear(){ const n=new Date(); return n.getFullYear()+(n.getMonth()>=6?1:0); }
+const LIVE_LABEL='Hoy';
+const snapLabel=s=>s.live?LIVE_LABEL:String(s.year);
+const yearLabel=y=>y===seasonYear()?LIVE_LABEL:String(y);
+// Fecha de los datos en vivo («20 dic 2026»), para tooltips y notas
+const liveDate=()=>{ const d=new Date(DB?.actualizado); return isNaN(d)?'':d.toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'}); };
+// En pantallas estrechas los años se abrevian ('24); «Hoy» se deja tal cual
+const shortTick=l=>/^\d{4}$/.test(l)?`'${l.slice(2)}`:l;
 function buildSnaps(){
   const cy=seasonYear();
   const live=[...DB.franquicias].filter(d=>!d.extinta).sort((a,b)=>b.puntos-a.puntos)
@@ -1409,14 +1453,14 @@ function renderEvolucion(){
 
   const totalThOn=evoSort.key==='total_delta';
   const totalThIco=totalThOn?(evoSort.asc?'▲':'▼'):'⇅';
-  const yearToggles=years.map(y=>`<button class="cbtn${evoActiveYears.has(y)?' on':''}" onclick="toggleEvoYear(${y})" aria-pressed="${evoActiveYears.has(y)}">${y}</button>`).join('');
+  const yearToggles=years.map(y=>`<button class="cbtn${evoActiveYears.has(y)?' on':''}" onclick="toggleEvoYear(${y})" aria-pressed="${evoActiveYears.has(y)}">${yearLabel(y)}</button>`).join('');
   let html=`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
     <span style="font-size:var(--font-sm);color:var(--text-muted);font-weight:500">Años:</span>${yearToggles}
   </div>
   <div style="overflow-x:auto;border:1px solid var(--border)"><table class="evo-table"><thead><tr>
     ${evoTh(null,'nombre','Franquicia','left')}
-    ${visibleYears.map((y,i)=>`<th colspan="${i>0?3:2}"${i>0?' class="evo-year-sep"':''}>${y}</th>`).join('')}
-    <th rowspan="2" class="evo-year-sep" onclick="sortEvo(null,'total_delta')" aria-sort="${totalThOn?(evoSort.asc?'ascending':'descending'):'none'}" style="cursor:pointer;vertical-align:middle${totalThOn?';color:var(--accent)':''}">Δ Total<br><span style="font-size:8px;opacity:.6">desde ${visibleYears[0]}</span><br><span aria-hidden="true" style="font-size:7px;opacity:${totalThOn?1:0.25}">${totalThIco}</span></th>
+    ${visibleYears.map((y,i)=>`<th colspan="${i>0?3:2}"${i>0?' class="evo-year-sep"':''}>${yearLabel(y)}${yearLabel(y)===LIVE_LABEL&&liveDate()?`<br><span style="font-size:9px;font-weight:500;letter-spacing:0;text-transform:none;opacity:.75">${liveDate()}</span>`:''}</th>`).join('')}
+    <th rowspan="2" class="evo-year-sep" onclick="sortEvo(null,'total_delta')" aria-sort="${totalThOn?(evoSort.asc?'ascending':'descending'):'none'}" style="cursor:pointer;vertical-align:middle${totalThOn?';color:var(--accent)':''}">Δ Total<br><span style="font-size:8px;opacity:.6">desde ${yearLabel(visibleYears[0])}</span><br><span aria-hidden="true" style="font-size:7px;opacity:${totalThOn?1:0.25}">${totalThIco}</span></th>
   </tr>
   <tr>
     <th class="left"></th>
@@ -1461,7 +1505,7 @@ function renderEvolucion(){
   html+='</tbody></table></div>';
   html+=`<div class="info-block" style="margin-top:10px">
     <div class="info-title">Nota</div>
-    <span>El año en curso se actualiza en tiempo real. Los años anteriores corresponden al dato del <b>1 de julio</b> de cada temporada.</span>
+    <span>La columna <b>Hoy</b> se actualiza cada día con la temporada en curso. Los años anteriores corresponden al dato del <b>1 de julio</b> de cada temporada.</span>
   </div>`;
   el.innerHTML=html;
 }
