@@ -49,7 +49,7 @@
   --accent-dim:var(--accent-light);--accent-glow:rgba(26,86,219,0.04);
   --success:#15803d;--success-light:#dcfce7;--best:#166534;--danger:#dc2626;--danger-light:#fee2e2;
   --warning:#d97706;--warning-light:#fef3c7;--pos:var(--success);--neg:var(--danger);
-  --gold:#7a6000;--silver:#787878;--bronze:#8b4513;
+  --gold:#8a6400;--silver:#787878;--bronze:#8b4513;
   --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;
   --space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;
   --font-xs:0.75rem;--font-sm:0.875rem;--font-base:1rem;--font-md:1.125rem;
@@ -335,6 +335,8 @@ td.best-cell .nb,.best-cell .plbl{color:var(--best)!important;}
   #rankingTable .logo{width:24px;height:24px;}
   #rankingTable .tn{font-size:var(--font-sm);}
   .tn-full{display:none;}.tn-nick{display:inline;}
+  .cmp-heads{grid-template-columns:1fr;}
+  .chc{min-width:0;}
   .lon-cta{flex-wrap:wrap;gap:var(--space-3) var(--space-4);padding:var(--space-4);}
   .lon-cta img{width:56px;height:56px;}
   .lon-txt{flex-basis:calc(100% - 72px);}
@@ -718,13 +720,15 @@ function buildStats() {
     {label:'Temp. con +80% victorias',  val:max80,                                  sub:top80.map(d=>abr(d.nombre)).join(' · '),  team:top80[0]?.nombre, teams:top80.map(d=>d.nombre)},
   ];
   const tcol=n=>TEAM_COLORS[n]?.[0]||'var(--accent)';
+  // Cifra en el color del equipo, aclarado u oscurecido para leerse en claro y en oscuro
+  const ink=n=>teamInk(TEAM_COLORS[n]?.[0]||'#1a56db',surfaceColor());
   document.getElementById('statsBar').innerHTML=cards.map(c=>`
     <div class="sc" style="border-left-color:${tcol(c.team)}">
       <div class="sc-lbl">${c.label}</div>
       <div class="sc-body">
         <div class="sc-logos${(c.teams&&c.teams.length>1)?' multi':''}">${(c.teams||[c.team]).map(n=>`<img class="sc-logo" src="${logo(n)}" alt="" onerror="this.style.display='none'">`).join('')}</div>
         <div>
-          <div class="sc-val" style="color:${tcol(c.team)}">${c.val}</div>
+          <div class="sc-val" style="color:${ink(c.team)}">${c.val}</div>
           <div class="sc-sub">${c.sub}</div>
         </div>
       </div>
@@ -1664,6 +1668,7 @@ function toggleTheme(){
   html.setAttribute('data-theme',next);
   localStorage.setItem('ag-theme',next);
   initThemeToggle();
+  buildStats();
   destroyCharts();
   if(document.getElementById('tab-graficos').classList.contains('active')) initCharts();
   if(compareChart){
