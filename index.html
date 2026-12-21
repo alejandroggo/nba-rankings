@@ -128,6 +128,27 @@ main{padding:var(--space-6) var(--space-10) var(--space-8);}.section{display:non
 .cf-toggle-arrow.closed{transform:rotate(-90deg);}
 .cf-bar{display:flex;gap:var(--space-2);flex-wrap:wrap;padding:var(--space-4);align-items:flex-start;row-gap:var(--space-3);}
 .cf-bar.cf-hidden{display:none;}
+/* ¿Cómo se calcula? */
+.howto{border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);margin-bottom:var(--space-3);}
+.howto summary{list-style:none;cursor:pointer;padding:var(--space-3) var(--space-4);font-size:var(--font-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text);display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);}
+.howto summary::-webkit-details-marker{display:none;}
+.howto summary:hover{background:var(--surface-2);}
+.howto-sub{font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--text-muted);margin-left:var(--space-2);}
+.howto[open] summary{border-bottom:1px solid var(--border);}
+.howto:not([open]) .cf-toggle-arrow{transform:rotate(-90deg);}
+.howto-body{padding:var(--space-4) var(--space-5);font-size:var(--font-xs);color:var(--text-muted);line-height:1.7;}
+/* Atajos y ✓ del panel de columnas */
+.cf-presets{display:flex;gap:var(--space-2);flex-wrap:wrap;align-items:center;width:100%;padding-bottom:var(--space-3);border-bottom:1px solid var(--border);}
+.ctog.on::before{content:'✓ ';font-weight:700;}
+/* Filtros agrupados */
+#confBar{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);align-items:center;}
+.fgrp{display:inline-flex;flex-wrap:wrap;gap:var(--space-1);align-items:center;}
+.fgl{font-size:var(--font-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);font-weight:700;margin-right:var(--space-1);}
+/* Cambio desde el 1 de julio */
+.djul{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap;}
+.djul .up{color:var(--success);font-weight:700;font-size:var(--font-xs);}
+.djul .dn{color:var(--danger);font-weight:700;font-size:var(--font-xs);}
+.djul .eq{color:var(--text-muted);font-size:var(--font-xs);}
 .cf-wrap:has(.cf-hidden) .cf-toggle{border-bottom:none;}
 .cf-count{font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--text-muted);margin-left:var(--space-2);}
 .cf-grp{display:flex;gap:var(--space-2);flex-wrap:wrap;align-items:center;}
@@ -365,39 +386,9 @@ td.best-cell .nb,.best-cell .plbl{color:var(--best)!important;}
   <div id="appContent" style="display:none">
     <div id="tab-ranking" class="section active" role="tabpanel" tabindex="0" aria-labelledby="tbtn-ranking">
       <div class="stats-bar" id="statsBar"></div>
-      <div class="cf-wrap">
-        <button class="cf-toggle" onclick="toggleColFilter()" aria-expanded="false" aria-controls="colFilterBar">
-          <span>Columnas <span class="cf-count" id="cfCount"></span></span><span class="cf-toggle-arrow closed" id="cfArrow" aria-hidden="true">▼</span>
-        </button>
-        <div class="cf-bar cf-hidden" id="colFilterBar"></div>
-      </div>
-      <!-- Edit 13: bloque de texto TBD -->
-      <div id="textBlockTop" style="display:none"></div>
-      <div class="controls">
-        <input class="srch" type="text" id="search" placeholder="Buscar franquicia…" oninput="filterTable()">
-        <div id="confBar"></div>
-        <span class="hint" id="sortHint">Clic en columna para ordenar</span>
-        <button class="ctog" id="resetColBtn" style="margin-left:auto">↺ Reset</button>
-      </div>
-      <div class="tw-top" id="scrollTop"><div id="scrollTopInner" style="height:1px"></div></div>
-      <div class="tw" id="tableWrapper"><table id="rankingTable"><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
-      <aside class="lon-cta" aria-labelledby="lonTitle">
-        <img src="la-otra-nba.png" alt="" width="72" height="72">
-        <div class="lon-txt">
-          <h2 id="lonTitle">Suscríbete a La otra NBA</h2>
-          <p>La newsletter de Alejandro Gaitán sobre la NBA en español. Gratis, en tu correo.</p>
-        </div>
-        <a class="lon-btn" href="https://alejandroggo.com/subscribe?utm_source=mejor-franquicia-nba&amp;utm_medium=web" target="_blank" rel="noopener">Suscribirme</a>
-      </aside>
-      <div class="info-block">
-        <div class="info-title">Equivalencias históricas de rondas</div>
-        <span><b>Division Finals</b> = Conference Finals</span>
-        <span><b>Semifinals</b> = Conference Finals <em style="opacity:.6">(sin filtro por división)</em></span>
-        <span><b>Division Semifinals</b> = Conference Semifinals</span>
-        <span><b>Quarterfinals</b> = Conference Semifinals</span>
-      </div>
-      <div class="info-block" style="margin-top:10px;flex-direction:column;gap:12px;line-height:1.7">
-        <div class="info-title">Sistema de puntuación · puntos por logro</div>
+      <details class="howto" id="howto">
+        <summary><span>¿Cómo se calcula? <span class="howto-sub">Sistema de puntuación · puntos por logro</span></span><span class="cf-toggle-arrow" aria-hidden="true">▼</span></summary>
+        <div class="howto-body">
         <div style="display:flex;flex-wrap:wrap;gap:12px 40px;">
           <div>
             <div style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--text);font-weight:700;margin-bottom:6px">Playoffs · por ronda alcanzada</div>
@@ -427,6 +418,38 @@ td.best-cell .nb,.best-cell .plbl{color:var(--best)!important;}
             <div><b style="color:var(--text)">+0,1</b> All-Star</div>
           </div>
         </div>
+        </div>
+      </details>
+      <div class="cf-wrap">
+        <button class="cf-toggle" onclick="toggleColFilter()" aria-expanded="false" aria-controls="colFilterBar">
+          <span>Columnas <span class="cf-count" id="cfCount"></span></span><span class="cf-toggle-arrow closed" id="cfArrow" aria-hidden="true">▼</span>
+        </button>
+        <div class="cf-bar cf-hidden" id="colFilterBar"></div>
+      </div>
+      <!-- Edit 13: bloque de texto TBD -->
+      <div id="textBlockTop" style="display:none"></div>
+      <div class="controls">
+        <input class="srch" type="text" id="search" placeholder="Buscar franquicia…" oninput="filterTable()">
+        <div id="confBar"></div>
+        <span class="hint" id="sortHint">Clic en una columna para ordenar o en una fila para compararla con su vecino</span>
+        <button class="ctog" id="resetColBtn" style="margin-left:auto">↺ Reset</button>
+      </div>
+      <div class="tw-top" id="scrollTop"><div id="scrollTopInner" style="height:1px"></div></div>
+      <div class="tw" id="tableWrapper"><table id="rankingTable"><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+      <aside class="lon-cta" aria-labelledby="lonTitle">
+        <img src="la-otra-nba.png" alt="" width="72" height="72">
+        <div class="lon-txt">
+          <h2 id="lonTitle">Suscríbete a La otra NBA</h2>
+          <p>La newsletter de Alejandro Gaitán sobre la NBA en español. Gratis, en tu correo.</p>
+        </div>
+        <a class="lon-btn" href="https://alejandroggo.com/subscribe?utm_source=mejor-franquicia-nba&amp;utm_medium=web" target="_blank" rel="noopener">Suscribirme</a>
+      </aside>
+      <div class="info-block">
+        <div class="info-title">Equivalencias históricas de rondas</div>
+        <span><b>Division Finals</b> = Conference Finals</span>
+        <span><b>Semifinals</b> = Conference Finals <em style="opacity:.6">(sin filtro por división)</em></span>
+        <span><b>Division Semifinals</b> = Conference Semifinals</span>
+        <span><b>Quarterfinals</b> = Conference Semifinals</span>
       </div>
     </div>
     <div id="tab-graficos" class="section" role="tabpanel" tabindex="0" aria-labelledby="tbtn-graficos">
@@ -563,8 +586,9 @@ const ABR = {
 const COLUMNS = [
   {key:'rank',           label:'#',                   fmt:v=>v,                         always:true, on:true,  group:''},
   {key:'nombre',         label:'Franquicia',           fmt:null,                         always:true, on:true,  group:''},
-  {key:'puntos',         label:'Puntos',               fmt:v=>fmtN(v),                   always:true, on:true,  group:'playoffs'},
-  {key:'pts_ano',        label:'Puntos x temporada',   fmt:v=>fmtN(v),                   always:false,on:true,  group:'playoffs', calc:d=>d.puntos&&d.anos?d.puntos/d.anos:null},
+  {key:'puntos',         label:'Puntos',               fmt:v=>fmtN(v),                   always:true, on:true,  group:''},
+  {key:'d_jul',          label:'Desde 1 jul',          fmt:null,                         always:false,on:true,  group:'general', calc:d=>d.d_jul_pts??null},
+  {key:'pts_ano',        label:'Puntos x temporada',   fmt:v=>fmtN(v),                   always:false,on:true,  group:'general', calc:d=>d.puntos&&d.anos?d.puntos/d.anos:null},
   {key:'champ',          label:'Anillos',              fmt:v=>v??'—',                    always:false,on:true,  group:'playoffs'},
   {key:'finals',         label:'Finales',              fmt:v=>v??'—',                    always:false,on:true,  group:'playoffs'},
   {key:'conf_fin',       label:'Finales Conf.',     fmt:v=>v??'—',                    always:false,on:true,  group:'playoffs'},
@@ -599,7 +623,7 @@ const COLUMNS = [
 // 'low': menos es mejor (temporadas por debajo del 20 % de victorias).
 // 'none': volumen sin juicio de valor (partidos, derrotas, temporadas): dependen
 // sobre todo de los años que lleva la franquicia, así que ni se pintan ni cuentan como duelo.
-const BETTER={pct_menos20:'low', loses:'none', LOSES:'none', games:'none', GAMES:'none', anos:'none'};
+const BETTER={pct_menos20:'low', loses:'none', LOSES:'none', games:'none', GAMES:'none', anos:'none', d_jul:'none'};
 COLUMNS.forEach(c=>{ c.better=BETTER[c.key]||'high'; });
 const numOf=(c,d)=>{ const v=c.calc?c.calc(d):d[c.key]; return (v==null||v==='—'||v==='–')?0:(parseFloat(v)||0); };
 // Compara dos valores según el sentido de la columna: 1 si gana a, -1 si gana b, 0 si empate o neutra
@@ -674,6 +698,12 @@ async function init() {
     // El puesto se calcula siempre por puntos (la columna # del Sheet puede ir atrasada)
     DB.franquicias.sort((a,b)=>(b.puntos||0)-(a.puntos||0));
     let pos=0; DB.franquicias.forEach(f=>{ if(!f.extinta) f.rank=++pos; });
+    // Foto del 1 de julio que abrió la temporada en curso (año anterior al de seasonYear)
+    const jul=DB.historico?.snapshots?.find(s=>s.year===seasonYear()-1);
+    if(jul?.data){
+      const jr={}, jp={}; [...jul.data].sort((a,b)=>b.puntos-a.puntos).forEach((d,i)=>{ jr[d.nombre]=i+1; jp[d.nombre]=d.puntos; });
+      DB.franquicias.forEach(f=>{ if(f.extinta||jp[f.nombre]==null) return; f.d_jul_pts=f.puntos-jp[f.nombre]; f.d_jul_rank=jr[f.nombre]-f.rank; });
+    }
   } catch(e) {
     document.getElementById('loading').innerHTML =
       `<p style="color:var(--neg);font-size:13px;text-align:center">Error al cargar los datos.<br><small style="opacity:.6">${e.message}</small><br><br><small style="opacity:.4">Comprueba que el JSON_URL es correcto y el repo es público.</small></p>`;
@@ -693,7 +723,7 @@ async function init() {
     document.getElementById('headerMeta').innerHTML='30 franquicias';
   }
   COLUMNS.forEach(c=>COL_DEFAULTS[c.key]=c.on);
-  document.getElementById('sortHint').textContent=TOUCH?'Toca una columna para ordenar':'Clic en columna para ordenar';
+  document.getElementById('sortHint').textContent=TOUCH?'Toca una columna para ordenar o una fila para compararla con su vecino':'Clic en una columna para ordenar o en una fila para compararla con su vecino';
   document.getElementById('ovHint').textContent=`Equipos que han pasado por delante de otro entre dos 1 de julio. ${TOUCH?'Toca':'Pulsa'} uno para verlo en la carrera.`;
   preloadLogos();
   buildStats(); buildConfFilters(); buildColFilters(); refreshExtinctBtn(); renderTable(getCurrentData()); populateSelects(); setupScrollSync(); setupStickyTable(); buildEvoFilters();
@@ -759,7 +789,26 @@ function toggleColFilter(){
 
 function buildColFilters() {
   const bar=document.getElementById('colFilterBar');
-  const GROUP_LABELS={'playoffs':'Playoffs','rs':'Temp. regular','general':'General','awards':'Premios'};
+  const GROUP_LABELS={'general':'General','playoffs':'Playoffs','rs':'Temp. regular','awards':'Premios'};
+  // Atajos: conjuntos de columnas listos (además de las fijas: #, Franquicia y Puntos)
+  const PRESETS=[
+    ['Básico',null],
+    ['Playoffs',['pts_ano','champ','finals','conf_fin','conf_sf','primera_ronda','play_in','anos_po','pct_po','WINS','W-L%']],
+    ['Temp. regular',['pts_ano','copa','pct_80','pct_70','pct_50','pct_menos20','wins','loses','wl_pct','anos']],
+    ['Premios',['mvp','dpoy','roy','coy','A-STAR','A-NBA']],
+    ['Todo','all'],
+  ];
+  const pw=document.createElement('div'); pw.className='cf-presets';
+  const pl=document.createElement('span'); pl.className='cf-glbl'; pl.textContent='Atajos'; pw.appendChild(pl);
+  PRESETS.forEach(([lbl,keys])=>{
+    const b=document.createElement('button'); b.type='button'; b.className='cbtn'; b.textContent=lbl;
+    b.onclick=()=>{
+      colToggleBtns.forEach(({btn,col})=>{ col.on=keys===null?COL_DEFAULTS[col.key]:keys==='all'?true:keys.includes(col.key); btn.classList.toggle('on',col.on); });
+      renderTable(getCurrentData()); updateColCount();
+    };
+    pw.appendChild(b);
+  });
+  bar.appendChild(pw);
   const groups={};
   COLUMNS.filter(c=>!c.always&&c.group).forEach(col=>{
     if(!groups[col.group]) groups[col.group]=[];
@@ -807,30 +856,26 @@ function setupScrollSync(){
 
 // ── CONF FILTERS ─────────────────────────────────────────────────────────────
 function buildConfFilters(){
-  const bar=document.getElementById('confBar');
-  const lbl=document.createElement('span');
-  lbl.className='cf-lbl'; lbl.textContent='Filtrar:'; bar.appendChild(lbl);
+  const root=document.getElementById('confBar');
+  const grp=label=>{ const g=document.createElement('span'); g.className='fgrp'; g.setAttribute('role','group'); g.setAttribute('aria-label',label);
+    const l=document.createElement('span'); l.className='fgl'; l.textContent=label; g.appendChild(l); root.appendChild(g); return g; };
+  let bar=grp('Conferencia');
   ['Este','Oeste'].forEach(conf=>{
     const btn=document.createElement('button');
     btn.className='cbtn'; btn.textContent=conf; btn.dataset.conf=conf;
     btn.onclick=()=>{ filterConf=filterConf===conf?null:conf; filterDiv=null; refreshConfBtns(); renderTable(getCurrentData()); };
     bar.appendChild(btn);
   });
-  const addSep=()=>{ const s=document.createElement('span'); s.className='conf-sep'; s.textContent='|'; bar.appendChild(s); };
-  addSep();
-  let lastConf=null;
+  bar=grp('División');
   Object.keys(DIVISIONS).forEach(div=>{
-    const conf=DIV_CONF[div];
-    if(lastConf&&conf!==lastConf) addSep();
-    lastConf=conf;
     const btn=document.createElement('button');
     btn.className='cbtn'; btn.textContent=div; btn.dataset.div=div;
     btn.onclick=()=>{ filterDiv=filterDiv===div?null:div; filterConf=filterDiv?DIV_CONF[filterDiv]:null; refreshConfBtns(); renderTable(getCurrentData()); };
     bar.appendChild(btn);
   });
-  addSep();
+  bar=grp('Extintas');
   const extBtn=document.createElement('button');
-  extBtn.id='extinctBtn'; extBtn.className='cbtn'; extBtn.textContent='Extintas';
+  extBtn.id='extinctBtn'; extBtn.className='cbtn'; extBtn.textContent='Incluir';
   extBtn.onclick=()=>{
     showExtinct=!showExtinct; onlyExtinct=false;
     refreshExtinctBtn(); if(showExtinct){filterConf=null;filterDiv=null;refreshConfBtns();}
@@ -838,7 +883,7 @@ function buildConfFilters(){
   };
   bar.appendChild(extBtn);
   const onlyBtn=document.createElement('button');
-  onlyBtn.id='onlyExtinctBtn'; onlyBtn.className='cbtn'; onlyBtn.textContent='Solo Extintas';
+  onlyBtn.id='onlyExtinctBtn'; onlyBtn.className='cbtn'; onlyBtn.textContent='Solo extintas';
   onlyBtn.onclick=()=>{
     onlyExtinct=!onlyExtinct; showExtinct=false;
     refreshExtinctBtn(); if(onlyExtinct){filterConf=null;filterDiv=null;refreshConfBtns();}
@@ -919,6 +964,12 @@ function renderTable(data){
         const top=!d.extinta&&d.rank<=3?' top3':'';
         return `<td class="${sc(c.key)}"><span class="pnv${top}" title="${fmtN(d.puntos,2)}">${fmtN(d.puntos)}</span></td>`;
       }
+      if(c.key==='d_jul'){
+        if(d.d_jul_pts==null) return `<td class="nb${sc(c.key)}">—</td>`;
+        const p=d.d_jul_pts, r=d.d_jul_rank||0;
+        const rk=r>0?`<span class="up" title="Sube ${r} ${r>1?'puestos':'puesto'}">▲${r}</span>`:r<0?`<span class="dn" title="Baja ${-r} ${r<-1?'puestos':'puesto'}">▼${-r}</span>`:`<span class="eq" title="Mismo puesto">=</span>`;
+        return `<td class="nb${sc(c.key)}"><span class="djul">${p>0?'+':''}${fmtN(p)}${rk}</span></td>`;
+      }
       const raw=c.calc?c.calc(d):d[c.key], val=c.fmt?c.fmt(raw):raw;
       const isNum=typeof raw==='number'||c.calc!=null;
       const bc=isBest(c,d)?' best-cell':'';
@@ -959,8 +1010,19 @@ function setupStickyTable(){
 }
 
 function selectRow(el,nombre){
-  if(selectedTeam===nombre){selectedTeam=null;el.classList.remove('selected');}
-  else{document.querySelectorAll('.dr.selected').forEach(r=>r.classList.remove('selected'));selectedTeam=nombre;el.classList.add('selected');}
+  const t=DB.franquicias.find(d=>d.nombre===nombre);
+  if(!t||t.extinta){ // las extintas no están en Comparar: solo se resaltan
+    if(selectedTeam===nombre){selectedTeam=null;el.classList.remove('selected');}
+    else{document.querySelectorAll('.dr.selected').forEach(r=>r.classList.remove('selected'));selectedTeam=nombre;el.classList.add('selected');}
+    return;
+  }
+  const act=DB.franquicias.filter(d=>!d.extinta).sort((a,b)=>a.rank-b.rank);
+  const i=act.findIndex(d=>d.nombre===nombre), rival=(act[i-1]||act[i+1])?.nombre;
+  if(!rival) return;
+  document.getElementById('team1').value=nombre; document.getElementById('team2').value=rival;
+  switchTab('comparar',document.getElementById('tbtn-comparar')); // ya llama a updateCompare
+  const top=document.getElementById('tab-comparar').getBoundingClientRect().top+scrollY-document.getElementById('mainTabs').offsetHeight-8;
+  scrollTo({top:Math.max(0,top),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 }
 
 function sortBy(key){
