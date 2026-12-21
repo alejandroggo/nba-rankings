@@ -1666,6 +1666,7 @@ function renderEvolucion(){
   const ptsDelta=(cur,prev)=>{
     if(!cur||!prev) return '';
     const d=cur.puntos-prev.puntos;
+    if(Math.abs(d)<0.005) return '';
     if(d>0) return `<span class="evo-td-delta-pos">${fmtDelta(d)}</span>`;
     if(d<0) return `<span class="evo-td-delta-neg">${fmtDelta(d)}</span>`;
     return '';
