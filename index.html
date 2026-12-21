@@ -202,11 +202,11 @@ td{padding:var(--space-2) var(--space-3);white-space:nowrap;text-align:center;co
 .lon-btn:hover{background:#075e29;}
 [data-theme="dark"] .lon-cta{border-left-color:#22c55e;}
 /* Imagen descargable de Comparar (siempre en claro, 16:9) */
-.cmp-export{position:absolute;left:0;top:0;width:1400px;padding:4px;background:#fff;color:#111;opacity:0;pointer-events:none;z-index:-1;}
+.cmp-export{position:absolute;left:0;top:0;width:1760px;padding:4px;background:#fff;color:#111;opacity:0;pointer-events:none;z-index:-1;}
 .cmp-export .cmp-blocks{grid-template-columns:repeat(3,1fr);}
 .cmp-export .cmp-block-full{grid-column:1/-1;}
 .cmp-export .cmp-heads{margin-bottom:var(--space-3);}
-.cmp-export .crow{font-size:15px;padding:5px var(--space-4);}
+.cmp-export .crow{font-size:15px;padding:4px var(--space-4);}
 .cmp-export .cv{font-size:17px;}
 .cmp-export .clbl{font-size:12px;}
 .cmp-export .chc-pts{font-size:40px;}
@@ -1366,7 +1366,7 @@ async function downloadCompare(){
   try{
     await Promise.all([document.fonts?.load('72px "Bebas Neue"'),document.fonts?.load('700 26px Inter'),document.fonts?.load('600 24px Inter')]).catch(()=>{});
     const [shot,brand]=await Promise.all([
-      html2canvas(box,{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:1500,scrollX:0,scrollY:0,
+      html2canvas(box,{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:1860,scrollX:0,scrollY:0,
         onclone:d=>{const c=d.querySelector('.cmp-export'); if(c) c.style.opacity='1';}}),
       loadImg('la-otra-nba.png').catch(()=>null)]);
     const W=1920,H=1080,P=64, cv=document.createElement('canvas'); cv.width=W; cv.height=H;
