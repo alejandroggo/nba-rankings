@@ -296,6 +296,8 @@ td{padding:var(--space-2) var(--space-3);white-space:nowrap;text-align:center;co
 .clbl{color:var(--text-muted);font-size:var(--font-xs);letter-spacing:.06em;text-transform:uppercase;text-align:center;flex:1;font-weight:700;}
 .cv{min-width:64px;font-weight:500;font-size:var(--font-sm);}.cv.l{text-align:left;}.cv.r{text-align:right;}
 .cv.win{font-weight:700;}.cv.lose{color:var(--text-muted);font-weight:400;}
+.cmp-radar .ch{height:380px;}
+@media(max-width:768px){.cmp-radar .ch{height:320px;}}
 .cmp-radar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-5);margin-top:var(--space-4);box-shadow:var(--shadow-sm);}
 /* === INFO BLOCK === */
 .info-block{margin-top:var(--space-4);padding:var(--space-4) var(--space-5);border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);font-size:var(--font-xs);color:var(--text-muted);line-height:2;display:flex;flex-wrap:wrap;gap:0 var(--space-8);box-shadow:var(--shadow-sm);}
@@ -1449,7 +1451,8 @@ function updateCompare(){
     plugins:{legend:{labels:{color:textClr,font:{size:12},boxWidth:14}},
       tooltip:{callbacks:{label:c=>{ const v=radarAxes[c.dataIndex].fn(teamsR[c.datasetIndex]); return ` ${c.dataset.label}: ${rFmt(v,c.dataIndex)} (#${rRank(v,c.dataIndex)})`; }}}},
     scales:{r:{backgroundColor:'transparent',grid:{color:'rgba(128,128,128,0.15)'},
-      pointLabels:{color:mutedClr,font:{size:11}},ticks:{display:false},min:0,max:100}}}});
+      pointLabels:{color:mutedClr,font:{size:12,weight:'600'}},ticks:{display:false,stepSize:25},min:-20,max:100}}}});
+  // min -20: la última de las 30 no queda en un punto del centro y la forma se lee
 }
 
 // ── DESCARGAR COMPARACIÓN ────────────────────────────────────────────────────
