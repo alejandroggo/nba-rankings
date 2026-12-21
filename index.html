@@ -229,13 +229,12 @@ td{padding:var(--space-2) var(--space-3);white-space:nowrap;text-align:center;co
 .ov-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,3vw,32px);line-height:1.05;letter-spacing:.02em;}
 .ov-groups{display:grid;gap:var(--space-5);}
 .ov-h{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.04em;color:var(--text-muted);margin-bottom:var(--space-2);}
-.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--space-3);}
-.ov-item{min-width:0;appearance:none;font:inherit;color:var(--text);text-align:left;cursor:pointer;display:grid;gap:var(--space-2);padding:var(--space-3);background:var(--surface-2);border:1px solid var(--border);border-left:4px solid var(--c,var(--accent));border-radius:var(--radius-md);transition:transform var(--transition),border-color var(--transition);}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--space-3);}
+.ov-item{min-width:0;grid-template-columns:minmax(0,1fr);appearance:none;font:inherit;color:var(--text);text-align:left;cursor:pointer;display:grid;gap:var(--space-2);padding:var(--space-3);background:var(--surface-2);border:1px solid var(--border);border-left:4px solid var(--c,var(--accent));border-radius:var(--radius-md);transition:transform var(--transition),border-color var(--transition);}
 .ov-item:hover{transform:translateY(-2px);border-color:var(--c,var(--accent));}
-.ov-row{display:flex;align-items:center;gap:var(--space-2);font-size:var(--font-sm);}
+.ov-row{min-width:0;display:flex;align-items:center;gap:var(--space-2);font-size:var(--font-sm);}
 .ov-row img{width:26px;height:26px;object-fit:contain;flex-shrink:0;}
 .ov-row .n{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.ov-row .x{font-size:var(--font-xs);color:var(--text-muted);font-weight:500;flex-shrink:0;}
 .ov-row .r{margin-left:auto;font-weight:700;font-size:var(--font-sm);white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums;}
 .ov-up .r{color:var(--success);}
 .ov-dn{opacity:.72;}.ov-dn .r{color:var(--danger);}
@@ -1156,7 +1155,7 @@ function renderOvertakes(){
     <div class="ov-h">${g.label}</div>
     ${g.list.length?`<div class="ov-grid">${g.list.map(o=>`<button type="button" class="ov-item" style="--c:${teamInk(TEAM_COLORS[o.win]?.[0]||'#888888',surface)}" data-teams="${[o.win,...o.losers.map(l=>l.n)].join('|')}" onclick="focusDuel(...this.dataset.teams.split('|'))" aria-label="${o.win} pasa del puesto ${o.w0} al ${o.w1} y adelanta a ${o.losers.map(l=>`${l.n}, que baja del ${l.l0} al ${l.l1}`).join(' y a ')}">
       <span class="ov-row ov-up"><img src="${logo(o.win)}" alt="" onerror="this.style.display='none'"><span class="n">${nick(o.win)}</span><span class="r">▲ ${ord(o.w0)} → ${ord(o.w1)}</span></span>
-      ${o.losers.map((l,j)=>`<span class="ov-row ov-dn"><img src="${logo(l.n)}" alt="" onerror="this.style.display='none'"><span class="x">${j?'y a':'Adelanta a'}</span><span class="n">${nick(l.n)}</span><span class="r">▼ ${ord(l.l0)} → ${ord(l.l1)}</span></span>`).join('')}
+      ${o.losers.map((l,j)=>`<span class="ov-row ov-dn"><img src="${logo(l.n)}" alt="" onerror="this.style.display='none'"><span class="n">${nick(l.n)}</span><span class="r">▼ ${ord(l.l0)} → ${ord(l.l1)}</span></span>`).join('')}
     </button>`).join('')}</div>`:`<div class="ov-empty">Ninguno por ahora: el orden no ha cambiado desde el 1 de julio.</div>`}
   </section>`).join('');
 }
