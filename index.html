@@ -17,7 +17,6 @@
   gtag('js', new Date());
   gtag('config', 'G-1DPQCDCPM1');
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <meta name="description" content="Ranking histórico de las 30 franquicias NBA basado en un sistema propio de puntuación: anillos, finales, playoffs, premios y temporada regular. Por Alejandro Gaitán.">
 <link rel="canonical" href="https://mejor-franquicia-nba.alejandroggo.com/">
 <meta property="og:title" content="¿Cuál es la mejor franquicia de la historia de la NBA?">
@@ -38,8 +37,7 @@
 <meta name="twitter:description" content="Ranking histórico de las 30 franquicias NBA con sistema propio de puntuación. Compara franquicias y analiza su trayectoria.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* === TOKENS === */
 :root,[data-theme="light"]{
@@ -232,12 +230,13 @@ td{padding:var(--space-2) var(--space-3);white-space:nowrap;text-align:center;co
 .ov-groups{display:grid;gap:var(--space-5);}
 .ov-h{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.04em;color:var(--text-muted);margin-bottom:var(--space-2);}
 .ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--space-3);}
-.ov-item{appearance:none;font:inherit;color:var(--text);text-align:left;cursor:pointer;display:grid;gap:var(--space-2);padding:var(--space-3);background:var(--surface-2);border:1px solid var(--border);border-left:4px solid var(--c,var(--accent));border-radius:var(--radius-md);transition:transform var(--transition),border-color var(--transition);}
+.ov-item{min-width:0;appearance:none;font:inherit;color:var(--text);text-align:left;cursor:pointer;display:grid;gap:var(--space-2);padding:var(--space-3);background:var(--surface-2);border:1px solid var(--border);border-left:4px solid var(--c,var(--accent));border-radius:var(--radius-md);transition:transform var(--transition),border-color var(--transition);}
 .ov-item:hover{transform:translateY(-2px);border-color:var(--c,var(--accent));}
 .ov-row{display:flex;align-items:center;gap:var(--space-2);font-size:var(--font-sm);}
-.ov-row img{width:28px;height:28px;object-fit:contain;flex-shrink:0;}
-.ov-row .n{font-weight:600;}
-.ov-row .r{margin-left:auto;font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:.03em;white-space:nowrap;}
+.ov-row img{width:26px;height:26px;object-fit:contain;flex-shrink:0;}
+.ov-row .n{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ov-row .x{font-size:var(--font-xs);color:var(--text-muted);font-weight:500;flex-shrink:0;}
+.ov-row .r{margin-left:auto;font-weight:700;font-size:var(--font-sm);white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums;}
 .ov-up .r{color:var(--success);}
 .ov-dn{opacity:.72;}.ov-dn .r{color:var(--danger);}
 .ov-empty{font-size:var(--font-sm);color:var(--text-muted);padding:var(--space-3) 0;}
@@ -267,6 +266,7 @@ td{padding:var(--space-2) var(--space-3);white-space:nowrap;text-align:center;co
 .crow{display:flex;justify-content:space-between;padding:var(--space-2) var(--space-4);border-bottom:1px solid var(--border);font-size:var(--font-xs);align-items:center;gap:var(--space-2);}
 .crow:last-child{border-bottom:none;}
 .crow:nth-child(even){background:var(--surface-2);}
+.ctie{color:var(--text);margin-left:2px;}
 .clbl{color:var(--text-muted);font-size:var(--font-xs);letter-spacing:.06em;text-transform:uppercase;text-align:center;flex:1;font-weight:700;}
 .cv{min-width:64px;font-weight:500;font-size:var(--font-sm);}.cv.l{text-align:left;}.cv.r{text-align:right;}
 .cv.win{font-weight:700;}.cv.lose{color:var(--text-muted);font-weight:400;}
@@ -377,7 +377,7 @@ td.best-cell .nb,.best-cell .plbl{color:var(--best)!important;}
       <div class="controls">
         <input class="srch" type="text" id="search" placeholder="Buscar franquicia…" oninput="filterTable()">
         <div id="confBar"></div>
-        <span class="hint">Clic en columna para ordenar</span>
+        <span class="hint" id="sortHint">Clic en columna para ordenar</span>
         <button class="ctog" id="resetColBtn" style="margin-left:auto">↺ Reset</button>
       </div>
       <div class="tw-top" id="scrollTop"><div id="scrollTopInner" style="height:1px"></div></div>
@@ -445,7 +445,7 @@ td.best-cell .nb,.best-cell .plbl{color:var(--best)!important;}
       </div>
       <div class="cc" id="ovCard" style="margin-bottom:18px">
         <div class="ov-head">
-          <div><div class="ov-title">Adelantamientos</div><div class="csub" style="margin-bottom:0">Equipos que han pasado por delante de otro entre dos 1 de julio. Toca uno para verlo en la carrera.</div></div>
+          <div><div class="ov-title">Adelantamientos</div><div class="csub" style="margin-bottom:0"><span id="ovHint">Equipos que han pasado por delante de otro entre dos 1 de julio. Toca uno para verlo en la carrera.</span></div></div>
           <div style="display:flex;gap:6px" role="group" aria-label="Periodo">
             <button type="button" class="cbtn on" id="ovBtn2" onclick="setOvAll(false)" aria-pressed="true">Últimos 2 años</button>
             <button type="button" class="cbtn" id="ovBtnAll" onclick="setOvAll(true)" aria-pressed="false">Todo</button>
@@ -455,7 +455,7 @@ td.best-cell .nb,.best-cell .plbl{color:var(--best)!important;}
       </div>
       <div class="cc" id="raceCard" style="margin-bottom:18px">
         <div class="ov-head">
-          <div><div class="ov-title">La carrera</div><div class="csub" style="margin-bottom:0">Puesto de las 30 franquicias cada 1 de julio y hoy (tramo discontinuo). Pasa el ratón por una línea para seguir a un equipo; haz clic para fijarlo.</div></div>
+          <div><div class="ov-title">La carrera</div><div class="csub" style="margin-bottom:0" id="raceSub">Puesto de las 30 franquicias cada 1 de julio y hoy (tramo discontinuo). Pasa el ratón por una línea para seguir a un equipo; haz clic para fijarlo.</div></div>
           <button type="button" class="cbtn" id="raceClear" onclick="clearRace()" hidden>Quitar destacados</button>
         </div>
         <div class="race-ch" id="raceWrap"><canvas id="cRace" role="img" aria-label="Puesto de cada franquicia año a año. Los adelantamientos aparecen listados encima."></canvas></div>
@@ -502,12 +502,22 @@ td.best-cell .nb,.best-cell .plbl{color:var(--best)!important;}
     <span>Última actualización: <time id="ag-last-update" datetime=""></time></span>
   </div>
 </footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 // ── CONFIG ─────────────────────────────────────────────────────────────────
 // Cambia esta URL cuando crees el repo en GitHub
-const JSON_URL = 'https://raw.githubusercontent.com/alejandroggo/nba-rankings/main/rankings.json';
-const EXTINTAS_URL = 'https://raw.githubusercontent.com/alejandroggo/nba-rankings/main/extintas.json';
-const HISTORICO_URL = 'https://raw.githubusercontent.com/alejandroggo/nba-rankings/main/historico.json';
+// Los JSON viven en el mismo repo que la web: se piden al propio sitio (sin la caché de 5 min de GitHub)
+const JSON_URL = 'rankings.json';
+const EXTINTAS_URL = 'extintas.json';
+const HISTORICO_URL = 'historico.json';
+// html2canvas solo hace falta al descargar la imagen de Comparar: se carga la primera vez
+let h2cPromise=null;
+const loadHtml2canvas=()=>window.html2canvas?Promise.resolve():(h2cPromise??=new Promise((ok,ko)=>{
+  const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+  sc.onload=ok; sc.onerror=()=>{h2cPromise=null;ko(new Error('html2canvas'));}; document.head.appendChild(sc);
+}));
+// Textos según el dispositivo: «Toca» en pantallas táctiles, «Pasa el ratón / haz clic» con ratón
+const TOUCH=matchMedia('(hover: none)').matches;
 
 const TEAM_COLORS = {
   'Los Angeles Lakers':['#552583','#FDB927'],'Boston Celtics':['#007A33','#BA9653'],
@@ -684,6 +694,8 @@ async function init() {
     document.getElementById('headerMeta').innerHTML='30 franquicias';
   }
   COLUMNS.forEach(c=>COL_DEFAULTS[c.key]=c.on);
+  document.getElementById('sortHint').textContent=TOUCH?'Toca una columna para ordenar':'Clic en columna para ordenar';
+  document.getElementById('ovHint').textContent=`Equipos que han pasado por delante de otro entre dos 1 de julio. ${TOUCH?'Toca':'Pulsa'} uno para verlo en la carrera.`;
   preloadLogos();
   buildStats(); buildConfFilters(); buildColFilters(); refreshExtinctBtn(); renderTable(getCurrentData()); populateSelects(); setupScrollSync(); setupStickyTable(); buildEvoFilters();
   // Deeplink: ?t1=Los+Angeles+Lakers&t2=Boston+Celtics
@@ -1128,8 +1140,12 @@ function computeOvertakes(){
     Object.keys(ra).forEach(x=>Object.keys(ra).forEach(y=>{
       if(rb[x]!=null&&rb[y]!=null&&ra[x]>ra[y]&&rb[x]<rb[y]) list.push({win:x,lose:y,w0:ra[x],w1:rb[x],l0:ra[y],l1:rb[y]});
     }));
-    list.sort((p,q)=>p.w1-q.w1||p.l1-q.l1);
-    groups.push({label:`Temporada ${A.year}-${String(B.year).slice(2)}${B.live?' · en curso':''}`,to:B.year,live:!!B.live,list});
+    // Una tarjeta por equipo que sube, con todos los que adelanta
+    const byWin={};
+    list.forEach(o=>{ (byWin[o.win]??={win:o.win,w0:o.w0,w1:o.w1,losers:[]}).losers.push({n:o.lose,l0:o.l0,l1:o.l1}); });
+    const cards=Object.values(byWin).sort((p,q)=>p.w1-q.w1);
+    cards.forEach(c=>c.losers.sort((p,q)=>p.l1-q.l1));
+    groups.push({label:`Temporada ${A.year}-${String(B.year).slice(2)}${B.live?' · en curso':''}`,to:B.year,live:!!B.live,list:cards});
   }
   return groups.filter(g=>ovAll||g.to>=cy-2).reverse();
 }
@@ -1138,14 +1154,14 @@ function renderOvertakes(){
   const groups=computeOvertakes();
   document.getElementById('ovList').innerHTML=groups.map(g=>`<section>
     <div class="ov-h">${g.label}</div>
-    ${g.list.length?`<div class="ov-grid">${g.list.map(o=>`<button type="button" class="ov-item" style="--c:${teamInk(TEAM_COLORS[o.win]?.[0]||'#888888',surface)}" data-a="${o.win}" data-b="${o.lose}" onclick="focusDuel(this.dataset.a,this.dataset.b)" aria-label="${o.win} pasa del puesto ${o.w0} al ${o.w1} y adelanta a ${o.lose}, que baja del ${o.l0} al ${o.l1}">
+    ${g.list.length?`<div class="ov-grid">${g.list.map(o=>`<button type="button" class="ov-item" style="--c:${teamInk(TEAM_COLORS[o.win]?.[0]||'#888888',surface)}" data-teams="${[o.win,...o.losers.map(l=>l.n)].join('|')}" onclick="focusDuel(...this.dataset.teams.split('|'))" aria-label="${o.win} pasa del puesto ${o.w0} al ${o.w1} y adelanta a ${o.losers.map(l=>`${l.n}, que baja del ${l.l0} al ${l.l1}`).join(' y a ')}">
       <span class="ov-row ov-up"><img src="${logo(o.win)}" alt="" onerror="this.style.display='none'"><span class="n">${nick(o.win)}</span><span class="r">▲ ${ord(o.w0)} → ${ord(o.w1)}</span></span>
-      <span class="ov-row ov-dn"><img src="${logo(o.lose)}" alt="" onerror="this.style.display='none'"><span class="n">${nick(o.lose)}</span><span class="r">▼ ${ord(o.l0)} → ${ord(o.l1)}</span></span>
+      ${o.losers.map((l,j)=>`<span class="ov-row ov-dn"><img src="${logo(l.n)}" alt="" onerror="this.style.display='none'"><span class="x">${j?'y a':'Adelanta a'}</span><span class="n">${nick(l.n)}</span><span class="r">▼ ${ord(l.l0)} → ${ord(l.l1)}</span></span>`).join('')}
     </button>`).join('')}</div>`:`<div class="ov-empty">Ninguno por ahora: el orden no ha cambiado desde el 1 de julio.</div>`}
   </section>`).join('');
 }
-function focusDuel(a,b){
-  racePinned=new Set([a,b]); raceApply?.();
+function focusDuel(...teams){
+  racePinned=new Set(teams); raceApply?.();
   const w=document.getElementById('raceCard'); w.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 }
 function clearRace(){ racePinned.clear(); raceApply?.(); }
@@ -1153,6 +1169,7 @@ function clearRace(){ racePinned.clear(); raceApply?.(); }
 function renderRace(){
   chartRace?.destroy(); chartRace=null;
   const {snaps}=buildSnaps(), years=snaps.map(s=>s.year);
+  document.getElementById('raceSub').textContent=`Puesto de las 30 franquicias cada 1 de julio desde ${snaps[0].year}, y hoy (tramo discontinuo). En color, las 5 primeras. ${TOUCH?'Toca una línea para seguir a un equipo; vuelve a tocarla para soltarlo.':'Pasa el ratón por una línea para seguir a un equipo; haz clic para fijarlo.'}`;
   const teams=[...snaps[snaps.length-1].data].sort((a,b)=>a.rank-b.rank).map(d=>d.nombre);
   const css=getComputedStyle(document.documentElement), v=n=>css.getPropertyValue(n).trim();
   const surface=v('--surface'), text=v('--text'), muted=v('--text-muted'), border=v('--border');
@@ -1164,14 +1181,17 @@ function renderRace(){
     pointRadius:3,pointHoverRadius:5,pointBackgroundColor:ink[n],pointBorderColor:surface,pointBorderWidth:1.5,spanGaps:false,
     segment:{borderDash:ctx=>snaps[ctx.p1DataIndex]?.live?[5,4]:undefined}}));
 
+  // Sin nada destacado, solo el top 5 actual va en color; el resto, en gris tenue
+  const TOP=new Set(teams.slice(0,5)), grey=rgba(muted,.28);
   const focused=()=>{const s=new Set(racePinned); if(raceHover) s.add(raceHover); return s;};
   raceApply=()=>{
     if(!chartRace) return;
     const f=focused();
     chartRace.data.datasets.forEach(d=>{
-      const on=f.has(d.label), c=ink[d.label];
-      d.borderColor=f.size?(on?c:rgba(c,.12)):rgba(c,.55);
-      d.borderWidth=on?4.5:2.5; d.pointRadius=on?5:(f.size?0:3); d.order=on?0:1;
+      const on=f.size?f.has(d.label):TOP.has(d.label), c=ink[d.label];
+      d.borderColor=on?c:(f.size?rgba(c,.12):grey);
+      d.pointBackgroundColor=on?c:(f.size?rgba(c,.12):grey);
+      d.borderWidth=on?(f.size?4.5:3):1.5; d.pointRadius=on?(f.size?5:3):(f.size?0:2); d.order=on?0:1;
     });
     chartRace.update('none');
     document.getElementById('raceClear').hidden=!racePinned.size;
@@ -1180,7 +1200,7 @@ function renderRace(){
     const {ctx}=ch, fs=focused(), sz=pitch-5;
     ctx.save(); ctx.font=`600 12px ${font}`; ctx.textBaseline='middle';
     ch.data.datasets.forEach((d,i)=>{
-      const m=ch.getDatasetMeta(i).data, on=fs.has(d.label), a=fs.size?(on?1:.25):.95, img=logoImgs[d.label];
+      const m=ch.getDatasetMeta(i).data, on=fs.has(d.label), a=fs.size?(on?1:.25):(TOP.has(d.label)?1:.55), img=logoImgs[d.label];
       const L=m[0], R=m[m.length-1]; ctx.globalAlpha=a;
       const draw=(pt,x,txt,al)=>{
         if(img) ctx.drawImage(img,x,pt.y-sz/2,sz,sz);
@@ -1245,9 +1265,9 @@ function ensureCompareDefault(){
 function compareHTML(t1,t2,c1,c2,opts={}){
   const rankOf=(col,team)=>{
     const vals=[...DB.franquicias].filter(d=>!d.extinta).map(d=>({n:d.nombre,v:numOf(col,d)}));
-    vals.sort((a,b)=>col.better==='low'?a.v-b.v:b.v-a.v);
-    const pos=vals.findIndex(x=>x.n===team.nombre)+1;
-    return pos||'—';
+    // Empatados comparten puesto: 1 + equipos que están estrictamente por delante
+    const me=vals.find(x=>x.n===team.nombre); if(!me) return '—';
+    return 1+vals.filter(x=>col.better==='low'?x.v<me.v:x.v>me.v).length;
   };
   const rnk=n=>`<span style="font-size:10px;color:var(--muted);margin-left:3px">(#${n})</span>`;
   const makeRows=keys=>keys.map(key=>{
@@ -1259,7 +1279,7 @@ function compareHTML(t1,t2,c1,c2,opts={}){
     const r1=rankOf(f,t1), r2=rankOf(f,t2);
     return `<div class="crow">
       <span class="cv l ${w1}" ${w1==='win'?'style="color:var(--pos)"':''}>${f.fmt?f.fmt(v1):v1??'—'}${r1!=='—'?rnk(r1):''}</span>
-      <span class="clbl">${f.label}</span>
+      <span class="clbl">${f.label}${numOf(f,t1)===numOf(f,t2)?' <span class="ctie" title="Empate">=</span>':''}</span>
       <span class="cv r ${w2}" ${w2==='win'?'style="color:var(--pos)"':''}>${r2!=='—'?`<span style="font-size:10px;color:var(--muted);margin-right:3px">(#${r2})</span>`:''}${f.fmt?f.fmt(v2):v2??'—'}</span>
     </div>`;
   }).join('');
@@ -1325,9 +1345,9 @@ function updateCompare(){
     {label:'Puntos',          fn:d=>parseFloat(d.puntos)||0},
     {label:'Anillos',         fn:d=>parseFloat(d.champ)||0},
     {label:'PO W/L %',        fn:d=>parseFloat(d['W-L%'])||0},
-    {label:'% Playoffs',      fn:d=>parseFloat(d.pct_po)||0},
+    {label:'% Años Playoffs', fn:d=>parseFloat(d.pct_po)||0},
     {label:'Finales Conf.',fn:d=>parseFloat(d.conf_fin)||0},
-    {label:'MVPs',            fn:d=>parseFloat(d.mvp)||0},
+    {label:'MVP',             fn:d=>parseFloat(d.mvp)||0},
   ];
   const radarMax=radarAxes.map(a=>Math.max(...DB.franquicias.filter(d=>!d.extinta).map(a.fn))||1);
   const norm=(v,i)=>Math.round(v/radarMax[i]*100);
@@ -1357,6 +1377,7 @@ async function downloadCompare(){
   if(!t1||!t2) return;
   const btn=document.querySelector('#compareResult [onclick="downloadCompare()"]');
   if(btn) btn.disabled=true;
+  try{ await loadHtml2canvas(); }catch(e){ if(btn) btn.disabled=false; return; }
   // Copia en claro fuera de la vista: el atributo data-theme reinicia los colores
   const box=document.createElement('div');
   box.className='cmp-export'; box.setAttribute('data-theme','light'); box.setAttribute('aria-hidden','true');
