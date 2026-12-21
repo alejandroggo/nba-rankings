@@ -1394,7 +1394,7 @@ async function downloadCompare(){
     link.download=`${nick(a)}_vs_${nick(b)}.png`.replace(/\s+/g,'_');
     link.href=cv.toDataURL('image/png');
     if(location.hash==='#ver-imagen'){const im=new Image();im.src=link.href;im.id='prevImg';im.style.cssText='position:fixed;inset:0;width:100vw;z-index:9999;background:#fff;border:2px solid red';document.body.appendChild(im);} else link.click();
-  }catch(e){ console.error('No se pudo generar la imagen',e); }
+  }catch(e){ console.error('No se pudo generar la imagen',e); const d=document.createElement('pre');d.id='errBox';d.style.cssText='position:fixed;top:0;left:0;z-index:99999;background:#fee;color:#900;padding:20px;font-size:16px';d.textContent='ERROR: '+(e&&e.stack||e);document.body.appendChild(d); }
   finally{ box.remove(); if(btn) btn.disabled=false; }
 }
 
