@@ -1350,7 +1350,7 @@ function updateCompare(){
 // Imagen 16:9 (1920×1080), siempre en claro y fondo blanco, con el logo de
 // La otra NBA arriba a la derecha y la URL de la web abajo.
 const SITE_URL='mejor-franquicia-nba.alejandroggo.com';
-const loadImg=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src;});
+const loadImg=src=>new Promise((ok,ko)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=ko;i.src=src;});
 async function downloadCompare(){
   const a=document.getElementById('team1').value, b=document.getElementById('team2').value;
   const t1=DB.franquicias.find(d=>d.nombre===a), t2=DB.franquicias.find(d=>d.nombre===b);
