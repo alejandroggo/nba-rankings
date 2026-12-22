@@ -258,7 +258,9 @@ td{padding:var(--space-2) var(--space-3);white-space:nowrap;text-align:center;co
 .gap-sel .cmp-sel{width:auto;min-width:190px;}
 .ch.gap-ch{height:360px;}
 .gap-note{font-size:var(--font-xs);color:var(--text-muted);margin-top:var(--space-2);}
-@media(max-width:700px){.gap-sel{width:100%}.gap-sel .cmp-sel{flex:1;min-width:0}.ch.gap-ch{height:300px;}}
+.gap-br{display:none;}
+.race-btns{display:flex;gap:6px;flex-wrap:wrap;}
+@media(max-width:700px){.gap-sel{width:100%;flex-wrap:wrap}.gap-sel .cmp-sel{flex:1;min-width:0}.gap-br{display:block;flex-basis:100%;height:0}.gap-sel .h-btn{flex:1 1 0;justify-content:center}.ch.gap-ch{height:300px;}}
 /* Adelantamientos y carrera */
 .ov-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-3);flex-wrap:wrap;margin-bottom:var(--space-4);}
 .ov-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,3vw,32px);line-height:1.05;letter-spacing:.02em;}
@@ -274,6 +276,16 @@ td{padding:var(--space-2) var(--space-3);white-space:nowrap;text-align:center;co
 .ov-up .r{color:var(--success);}
 .ov-dn{opacity:.72;}.ov-dn .r{color:var(--danger);}
 .ov-empty{font-size:var(--font-sm);color:var(--text-muted);padding:var(--space-3) 0;}
+/* Adelantamientos en móvil: carrusel que se desliza de lado */
+@media(max-width:600px){
+  .ov-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:var(--space-3);margin:0 calc(-1*var(--space-5));padding:2px var(--space-5) var(--space-2);scroll-padding:0 var(--space-5);-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .ov-grid::-webkit-scrollbar{display:none;}
+  .ov-grid .ov-item{flex:0 0 82%;scroll-snap-align:start;}
+  .ov-grid .ov-item:only-child{flex-basis:100%;}
+  .ov-grid .ov-item:hover{transform:none;}
+  .ov-swipe{display:block!important;}
+}
+.ov-swipe{display:none;font-size:var(--font-xs);color:var(--text-muted);margin-top:calc(-1*var(--space-1));margin-bottom:var(--space-2);}
 .race-ch{position:relative;}
 .vt.on{background:var(--accent-light);border-color:var(--accent);color:var(--accent);}
 .vt-table{overflow-x:auto;margin-top:var(--space-3);}
@@ -498,7 +510,7 @@ td.best-cell .nb,.best-cell .plbl{color:var(--best)!important;}
             <select class="cmp-sel" id="gapA" aria-label="Primera franquicia" onchange="renderGapChart();syncUrl()"></select>
             <span class="vs">vs</span>
             <select class="cmp-sel" id="gapB" aria-label="Segunda franquicia" onchange="renderGapChart();syncUrl()"></select>
-            <button class="h-btn vt" type="button" onclick="toggleView('gap',this)" aria-pressed="false">Ver como tabla</button>
+            <span class="gap-br" aria-hidden="true"></span><button class="h-btn vt" id="gapView" type="button" onclick="toggleView('gap',this)" aria-pressed="false">Ver como tabla</button>
             <button class="h-btn" id="gapCopy" type="button" onclick="copyLink(this)" aria-label="Copiar enlace a este gráfico"></button>
           </div>
         </div>
@@ -519,8 +531,8 @@ td.best-cell .nb,.best-cell .plbl{color:var(--best)!important;}
       <div class="cc" id="raceCard" style="margin-bottom:18px">
         <div class="ov-head">
           <div><h2 class="ov-title">La carrera</h2><div class="csub" style="margin-bottom:0" id="raceSub">Puesto de las 30 franquicias cada 1 de julio y hoy (tramo discontinuo). Pasa el ratón por una línea para seguir a un equipo; haz clic para fijarlo.</div></div>
-          <div style="display:flex;gap:6px"><button type="button" class="cbtn" id="raceClear" onclick="clearRace()" hidden>Quitar destacados</button>
-          <button class="h-btn vt" type="button" onclick="toggleView('race',this)" aria-pressed="false">Ver como tabla</button></div>
+          <div class="race-btns"><button type="button" class="cbtn" id="raceClear" onclick="clearRace()" hidden>Quitar destacados</button>
+          <button class="h-btn vt" id="raceView" type="button" onclick="toggleView('race',this)" aria-pressed="false">Ver como tabla</button></div>
         </div>
         <p class="sr-only" id="raceSummary"></p>
         <div id="raceTable" hidden></div>
@@ -792,8 +804,11 @@ async function init() {
   if(eq){ eq.split(',').map(s=>s.trim()).filter(n=>valid.has(n)).forEach(n=>evoTeams.add(n)); refreshEvoFilters(); }
   const ga=params.get('a'), gb=params.get('b');
   if(valid.has(ga)&&valid.has(gb)){ document.getElementById('gapA').value=ga; document.getElementById('gapB').value=gb; }
-  const tab=params.get('tab')||(evoTeams.size?'evolucion':null);
-  if(['graficos','comparar','evolucion'].includes(tab)) switchTab(tab,document.getElementById('tbtn-'+tab));
+  let tab=params.get('tab');
+  const raceTbl=tab==='evolucion'||params.get('tabla')==='carrera'||evoTeams.size>0;
+  if(raceTbl) tab='graficos';
+  if(['graficos','comparar'].includes(tab)) switchTab(tab,document.getElementById('tbtn-'+tab));
+  if(raceTbl) toggleView('race',document.getElementById('raceView'));
 }
 
 // ── STAT CARDS ──────────────────────────────────────────────────────────────
@@ -1169,7 +1184,7 @@ function gapHeadline(a,b,first,last){
   return `La ventaja de ${lead} sobre ${trail} ${how}`;
 }
 
-// Maqueta: cada gráfico se puede ver como tabla
+// «Ver como tabla»: la ventaja como tabla año a año; La carrera con la tabla completa de Evolución
 function toggleView(which,btn){
   const on=btn.getAttribute('aria-pressed')!=='true';
   btn.setAttribute('aria-pressed',String(on)); btn.classList.toggle('on',on); btn.textContent=on?'Ver gráfico':'Ver como tabla';
@@ -1181,7 +1196,9 @@ function toggleView(which,btn){
     const t=document.getElementById('raceTable'); t.hidden=!on;
     if(on){ ['evoFilters','evoYears','evoPick','evolucionContent'].forEach(id=>t.appendChild(document.getElementById(id))); renderEvolucion(); }
   }
+  syncUrl();
 }
+const raceTableOn=()=>document.getElementById('raceView')?.getAttribute('aria-pressed')==='true';
 function renderGapTable(){
   const a=document.getElementById('gapA').value, b=document.getElementById('gapB').value;
   const rows=buildSnaps().snaps.map(s=>{const fa=s.data?.find(d=>d.nombre===a), fb=s.data?.find(d=>d.nombre===b);
@@ -1306,6 +1323,7 @@ function renderOvertakes(){
   const groups=computeOvertakes();
   document.getElementById('ovList').innerHTML=groups.map(g=>`<section>
     <div class="ov-h">${g.label}</div>
+    ${g.list.length>1?`<div class="ov-swipe">Desliza para ver los ${g.list.length}</div>`:''}
     ${g.list.length?`<div class="ov-grid">${g.list.map(o=>`<button type="button" class="ov-item" style="--c:${teamInk(TEAM_COLORS[o.win]?.[0]||'#888888',surface)}" data-teams="${[o.win,...o.losers.map(l=>l.n)].join('|')}" onclick="openCompare(...this.dataset.teams.split('|').slice(0,2))" aria-label="${o.win} pasa del puesto ${o.w0} al ${o.w1} y adelanta a ${o.losers.map(l=>`${l.n}, que baja del ${l.l0} al ${l.l1}`).join(' y a ')}">
       <span class="ov-row ov-up"><img src="${logo(o.win)}" alt="" onerror="this.style.display='none'"><span class="n">${nick(o.win)}</span><span class="r">▲ ${ord(o.w0)} → ${ord(o.w1)}</span></span>
       ${o.losers.map((l,j)=>`<span class="ov-row ov-dn"><img src="${logo(l.n)}" alt="" onerror="this.style.display='none'"><span class="n">${nick(l.n)}</span><span class="r">▼ ${ord(l.l0)} → ${ord(l.l1)}</span></span>`).join('')}
@@ -1613,7 +1631,7 @@ document.getElementById('mainTabs').addEventListener('click',e=>{
 });
 // Flechas ←/→ (y Inicio/Fin) para pasar de pestaña, como piden las pautas de accesibilidad
 document.getElementById('mainTabs').addEventListener('keydown',e=>{
-  const tabs=[...document.querySelectorAll('#mainTabs .tab')], i=tabs.indexOf(document.activeElement);
+  const tabs=[...document.querySelectorAll('#mainTabs .tab:not([hidden])')], i=tabs.indexOf(document.activeElement);
   if(i<0) return;
   const j={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i-1+tabs.length)%tabs.length,Home:0,End:tabs.length-1}[e.key];
   if(j===undefined) return;
@@ -1629,7 +1647,7 @@ function syncUrl(){
     const a=document.getElementById('team1').value, b=document.getElementById('team2').value;
     if(a&&b){p.set('t1',a);p.set('t2',b);}
   }
-  if(currentTab==='evolucion'&&evoTeams.size) p.set('equipos',[...evoTeams].join(','));
+  if(currentTab==='graficos'&&raceTableOn()){ p.set('tabla','carrera'); if(evoTeams.size) p.set('equipos',[...evoTeams].join(',')); }
   if(currentTab==='graficos'){
     const a=document.getElementById('gapA').value, b=document.getElementById('gapB').value;
     if(a&&b&&(a!==GAP_DEF[0]||b!==GAP_DEF[1])){p.set('a',a);p.set('b',b);}
