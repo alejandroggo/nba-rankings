@@ -347,6 +347,7 @@ td.best-cell .nb,.best-cell .plbl{color:var(--best)!important;}
 .evo-table tr:hover td{background:var(--accent-light);}
 .evo-table tr:hover td.left{background:var(--accent-light);}
 .evo-td-pts{font-family:'Bebas Neue',sans-serif;font-size:17px;line-height:1;}
+.evo-td-sube .evo-td-delta-pos,.evo-td-sube .evo-td-delta-neg{display:inline;font-size:16px;margin:0}
 .evo-td-rank{font-size:var(--font-xs);color:var(--text-muted);margin-top:2px;white-space:nowrap;}
 .evo-arrow-up{color:var(--success);font-size:var(--font-xs);font-weight:700;margin-left:var(--space-1);}
 .evo-arrow-dn{color:var(--danger);font-size:var(--font-xs);font-weight:700;margin-left:var(--space-1);}
@@ -1761,6 +1762,15 @@ function renderEvolucion(){
         if(va===null) return 1; if(vb===null) return -1;
         return evoSort.asc?va-vb:vb-va;
       });
+    } else if(evoSort.key==='delta'){
+      const yi=visibleYears.indexOf(evoSort.year), py=visibleYears[yi-1];
+      const getD=n=>{const c=idx[evoSort.year]?.[n],p=idx[py]?.[n];return(c&&p)?c.puntos-p.puntos:null;};
+      teams.sort((a,b)=>{
+        const va=getD(a),vb=getD(b);
+        if(va===null&&vb===null) return 0;
+        if(va===null) return 1; if(vb===null) return -1;
+        return evoSort.asc?va-vb:vb-va;
+      });
     } else {
       teams.sort((a,b)=>{
         const va=idx[evoSort.year]?.[a]?.[evoSort.key]??null;
@@ -1807,12 +1817,12 @@ function renderEvolucion(){
     <span class="fgrp" role="group" aria-label="Años"><span class="fgl">Años</span>${yearToggles}</span>`;
   let html=`<div style="overflow-x:auto;border:1px solid var(--border)"><table class="evo-table"><thead><tr>
     ${evoTh(null,'nombre','Franquicia','left')}
-    ${visibleYears.map((y,i)=>`<th colspan="2"${i>0?' class="evo-year-sep"':''}>${yearLabel(y)}${yearLabel(y)===LIVE_LABEL&&liveDate()?`<br><span style="font-size:9px;font-weight:500;letter-spacing:0;text-transform:none;opacity:.75">${liveDate()}</span>`:''}</th>`).join('')}
+    ${visibleYears.map((y,i)=>`<th colspan="${i>0?3:2}"${i>0?' class="evo-year-sep"':''}>${yearLabel(y)}${yearLabel(y)===LIVE_LABEL&&liveDate()?`<br><span style="font-size:9px;font-weight:500;letter-spacing:0;text-transform:none;opacity:.75">${liveDate()}</span>`:''}</th>`).join('')}
     <th rowspan="2" class="evo-year-sep" onclick="sortEvo(null,'total_delta')" aria-sort="${totalThOn?(evoSort.asc?'ascending':'descending'):'none'}" style="cursor:pointer;vertical-align:middle${totalThOn?';color:var(--accent)':''}">Δ Total<br><span style="font-size:8px;opacity:.6">desde ${yearLabel(visibleYears[0])}</span><br><span aria-hidden="true" style="font-size:7px;opacity:${totalThOn?1:0.25}">${totalThIco}</span></th>
   </tr>
   <tr>
     <th class="left"></th>
-    ${visibleYears.map((y,i)=>`${evoTh(y,'puntos','Puntos',i>0?'evo-year-sep':'')}${evoTh(y,'rank','Puesto','')}`).join('')}
+    ${visibleYears.map((y,i)=>`${evoTh(y,'puntos','Puntos',i>0?'evo-year-sep':'')}${i>0?evoTh(y,'delta','Sube',''):''}${evoTh(y,'rank','Puesto','')}`).join('')}
   </tr></thead><tbody>`;
 
   teams.forEach(nombre=>{
@@ -1825,12 +1835,13 @@ function renderEvolucion(){
       const cur=idx[y]?.[nombre];
       const prev=i>0?idx[visibleYears[i-1]]?.[nombre]:null;
       if(!cur){
-        html+=`<td class="evo-blank${i>0?' evo-year-sep':''}" colspan="2">—</td>`;
+        html+=`<td class="evo-blank${i>0?' evo-year-sep':''}" colspan="${i>0?3:2}">—</td>`;
       } else if(i===0){
         html+=`<td><div class="evo-td-pts">${fmtN(cur.puntos)}</div></td>
                <td><div class="evo-td-rank">#${cur.rank}</div></td>`;
       } else {
-        html+=`<td class="evo-year-sep"><div class="evo-td-pts">${fmtN(cur.puntos)}${ptsDelta(cur,prev)}</div></td>
+        html+=`<td class="evo-year-sep"><div class="evo-td-pts">${fmtN(cur.puntos)}</div></td>
+               <td class="evo-td-sube">${ptsDelta(cur,prev)||(prev?'<span class="evo-eq">=</span>':'—')}</td>
                <td><div class="evo-td-rank">#${cur.rank}${rankDelta(cur,prev)}</div></td>`;
       }
     });
