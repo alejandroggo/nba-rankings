@@ -52,7 +52,7 @@
   --text:#111111;--text-muted:#666660;--muted:var(--text-muted);
   --accent:#1a56db;--accent-light:#dbeafe;--accent-contrast:#ffffff;--accent-hover:#1447b0;
   --accent-dim:var(--accent-light);--accent-glow:rgba(26,86,219,0.04);
-  --success:#15803d;--success-light:#dcfce7;--best:#166534;--danger:#dc2626;--danger-light:#fee2e2;
+  --success:#15803d;--success-light:#dcfce7;--best:var(--accent);--danger:#dc2626;--danger-light:#fee2e2;
   --warning:#d97706;--warning-light:#fef3c7;--pos:var(--success);--neg:var(--danger);
   --gold:#8a6400;--silver:#787878;--bronze:#8b4513;
   --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;
@@ -68,7 +68,7 @@
   --text:#e8eaf0;--text-muted:#8892a4;--muted:var(--text-muted);
   --accent:#4f8ef7;--accent-light:#1e3a6e;--accent-contrast:#ffffff;--accent-hover:#7aaaff;
   --accent-dim:var(--accent-light);--accent-glow:rgba(79,142,247,0.04);
-  --success:#22c55e;--success-light:#14532d;--best:#22c55e;--danger:#f87171;--danger-light:#7f1d1d;
+  --success:#22c55e;--success-light:#14532d;--best:var(--accent);--danger:#f87171;--danger-light:#7f1d1d;
   --warning:#fbbf24;--warning-light:#78350f;--pos:var(--success);--neg:var(--danger);
   --gold:#e8c840;--silver:#b0b0c0;--bronze:#cd7f32;
   --shadow-sm:0 1px 3px rgba(0,0,0,0.30);--shadow-md:0 4px 12px rgba(0,0,0,0.40);--shadow-lg:0 8px 24px rgba(0,0,0,0.50);
@@ -204,7 +204,7 @@ td{padding:var(--space-2) var(--space-3);white-space:nowrap;text-align:center;co
 .bt{flex:1;height:3px;background:var(--surface-2);}
 .bf{height:100%;}.plbl{font-size:var(--font-xs);color:var(--text-muted);min-width:32px;text-align:right;}
 .pnv{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.03em;color:var(--text);min-width:52px;text-align:right;line-height:1;}
-.pnv.top3{color:var(--gold);}
+.pnv.top3{color:var(--text);}
 /* Tabla del ranking: cabecera fija al bajar y franquicia fija al desplazar en horizontal */
 #rankingTable{border-collapse:separate;border-spacing:0;}
 #rankingTable thead{border-bottom:none;}
@@ -312,8 +312,10 @@ td{padding:var(--space-2) var(--space-3);white-space:nowrap;text-align:center;co
 .info-title{width:100%;font-size:var(--font-xs);letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px;font-weight:700;}
 .info-block b{color:var(--text);font-weight:600;}
 td.best-cell{color:var(--best)!important;font-weight:700;}
-#rankingTable tr.dr.podio td{background-color:color-mix(in srgb,var(--gold) 7%,var(--bg));}
-#rankingTable tr.dr.podio td.stk{background-color:color-mix(in srgb,var(--gold) 7%,var(--bg));}
+.tchart{appearance:none;border:0;background:none;color:var(--text-muted);cursor:pointer;padding:2px 4px;margin-left:var(--space-1);border-radius:var(--radius-sm);vertical-align:middle;line-height:0;opacity:.7;}
+.tchart:hover,.tchart:focus-visible{color:var(--accent);opacity:1;background:var(--accent-light);}
+#rankingTable tr.dr.podio td{background-color:color-mix(in srgb,var(--accent) 5%,var(--bg));}
+#rankingTable tr.dr.podio td.stk{background-color:color-mix(in srgb,var(--accent) 5%,var(--bg));}
 td.pcell{background-image:linear-gradient(to right,color-mix(in srgb,var(--accent) 14%,transparent) var(--pb),transparent var(--pb));background-repeat:no-repeat;background-size:calc(100% - 12px) 6px;background-position:6px calc(100% - 5px);}
 td.best-cell .nb,.best-cell .plbl{color:var(--best)!important;}
 .ph{display:flex;align-items:center;justify-content:center;height:160px;color:var(--text-muted);font-size:var(--font-xs);letter-spacing:.06em;text-transform:uppercase;border:1px dashed var(--border);border-radius:var(--radius-md);}
@@ -496,7 +498,7 @@ td.best-cell .nb,.best-cell .plbl{color:var(--best)!important;}
       </div>
       <div class="cc" id="ovCard" style="margin-bottom:18px">
         <div class="ov-head">
-          <div><h2 class="ov-title">Adelantamientos</h2><div class="csub" style="margin-bottom:0"><span id="ovHint">Equipos que han pasado por delante de otro entre dos 1 de julio. Toca uno para verlo en la carrera.</span></div></div>
+          <div><h2 class="ov-title">Adelantamientos</h2><div class="csub" style="margin-bottom:0"><span id="ovHint">Equipos que han pasado por delante de otro entre dos 1 de julio. Pulsa uno para compararlos.</span></div></div>
           <div style="display:flex;gap:6px" role="group" aria-label="Periodo">
             <button type="button" class="cbtn on" id="ovBtn2" onclick="setOvAll(false)" aria-pressed="true">Últimos 2 años</button>
             <button type="button" class="cbtn" id="ovBtnAll" onclick="setOvAll(true)" aria-pressed="false">Todo</button>
@@ -758,8 +760,8 @@ async function init() {
     document.getElementById('headerMeta').innerHTML='30 franquicias';
   }
   COLUMNS.forEach(c=>COL_DEFAULTS[c.key]=c.on);
-  document.getElementById('sortHint').textContent=TOUCH?'Toca una columna para ordenar o una fila para compararla con su vecino':'Clic en una columna para ordenar o en una fila para compararla con su vecino';
-  document.getElementById('ovHint').textContent=`Equipos que han pasado por delante de otro entre dos 1 de julio. ${TOUCH?'Toca':'Pulsa'} uno para verlo en la carrera.`;
+  document.getElementById('sortHint').textContent=TOUCH?'Toca una columna para ordenar, una fila para compararla con su vecino o el icono de la flecha para ver su gráfico':'Clic en una columna para ordenar, en una fila para compararla con su vecino o en la flecha para ver su gráfico';
+  document.getElementById('ovHint').textContent=`Equipos que han pasado por delante de otro entre dos 1 de julio. ${TOUCH?'Toca':'Pulsa'} uno para compararlos.`;
   preloadLogos();
   buildStats(); buildConfFilters(); buildColFilters(); refreshExtinctBtn(); renderTable(getCurrentData()); populateSelects(); setupScrollSync(); setupStickyTable(); buildEvoFilters();
   // Deeplink: ?t1=Los+Angeles+Lakers&t2=Boston+Celtics
@@ -804,7 +806,7 @@ function buildStats() {
       <div class="sc-body">
         <div class="sc-logos${(c.teams&&c.teams.length>1)?' multi':''}">${(c.teams||[c.team]).map(n=>`<img class="sc-logo" src="${logo(n,72)}" alt="" onerror="this.style.display='none'">`).join('')}</div>
         <div>
-          <div class="sc-val" style="color:${ink(c.team)}">${c.val}</div>
+          <div class="sc-val">${c.val}</div>
           <div class="sc-sub">${c.sub}</div>
         </div>
       </div>
@@ -987,12 +989,12 @@ function renderTable(data){
     `<th class="${sortKey===c.key?'sorted':''}${sc(c.key)}" onclick="sortBy('${c.key}')" aria-sort="${sortKey===c.key?(sortAsc?'ascending':'descending'):'none'}">${c.label}<span class="sico" aria-hidden="true">${sortKey===c.key?(sortAsc?'↑':'↓'):'↕'}</span></th>`
   ).join('')+'</tr>';
   document.getElementById('tableBody').innerHTML=data.map((d,i)=>{
-    const rankColor=i===0?'var(--gold)':i===1?'var(--silver)':i===2?'var(--bronze)':'';
+    const rankColor=!d.extinta&&d.rank<=3?'var(--accent)':'';
     const cells=vis.map(c=>{
       if(c.key==='rank') return `<td class="${sc(c.key)}"><div class="rc" style="color:${rankColor||'var(--muted)'}">${i+1}</div></td>`;
       if(c.key==='nombre') return `<td class="tc${sc(c.key)}"><div class="tci">
         <img class="logo" src="${logo(d.nombre)}" alt="" onerror="this.style.display='none'">
-        <div><div class="tn"><span class="tn-full">${d.nombre}</span><span class="tn-nick">${nick(d.nombre)}</span>${d.extinta?'<span class="ext-badge">Extinta</span>':''}</div></div>
+        <div><div class="tn"><span class="tn-full">${d.nombre}</span><span class="tn-nick">${nick(d.nombre)}</span>${d.extinta?'<span class="ext-badge">Extinta</span>':`<button type="button" class="tchart" onclick="event.stopPropagation();openTeamChart(this.dataset.t)" onkeydown="event.stopPropagation()" data-t="${d.nombre}" aria-label="Ver el gráfico de ${d.nombre}" title="Ver su gráfico">${SVG_CHART}</button>`}</div></div>
       </div></td>`;
       if(c.key==='puntos'){
         // Puntos en texto normal; dorado solo para el podio (sin verde de «máximo»)
@@ -1046,6 +1048,28 @@ function setupStickyTable(){
   layoutStickyTable();
 }
 
+// Abre Comparar con dos equipos ya elegidos
+function openCompare(a,b){
+  document.getElementById('team1').value=a; document.getElementById('team2').value=b;
+  switchTab('comparar',document.getElementById('tbtn-comparar')); // ya llama a updateCompare
+  const top=document.getElementById('tab-comparar').getBoundingClientRect().top+scrollY-document.getElementById('mainTabs').offsetHeight-8;
+  scrollTo({top:Math.max(0,top),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+// Abre Gráficos con el equipo frente al de justo delante (el 1.º, frente al 2.º) y lo destaca en La carrera
+function openTeamChart(nombre){
+  const act=DB.franquicias.filter(d=>!d.extinta).sort((a,b)=>a.rank-b.rank);
+  const i=act.findIndex(d=>d.nombre===nombre), rival=(act[i-1]||act[i+1])?.nombre;
+  if(i<0||!rival) return;
+  const [a,b]=i===0?[nombre,rival]:[rival,nombre];
+  document.getElementById('gapA').value=a; document.getElementById('gapB').value=b;
+  racePinned=new Set([nombre]);
+  const was=chartsInited;
+  switchTab('graficos',document.getElementById('tbtn-graficos'));
+  if(was){ renderGapChart(); raceApply?.(); }
+  syncUrl();
+  const top=document.getElementById('gapCard').getBoundingClientRect().top+scrollY-document.getElementById('mainTabs').offsetHeight-8;
+  scrollTo({top:Math.max(0,top),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
 function selectRow(el,nombre){
   const t=DB.franquicias.find(d=>d.nombre===nombre);
   if(!t||t.extinta){ // las extintas no están en Comparar: solo se resaltan
@@ -1056,10 +1080,7 @@ function selectRow(el,nombre){
   const act=DB.franquicias.filter(d=>!d.extinta).sort((a,b)=>a.rank-b.rank);
   const i=act.findIndex(d=>d.nombre===nombre), rival=(act[i-1]||act[i+1])?.nombre;
   if(!rival) return;
-  document.getElementById('team1').value=nombre; document.getElementById('team2').value=rival;
-  switchTab('comparar',document.getElementById('tbtn-comparar')); // ya llama a updateCompare
-  const top=document.getElementById('tab-comparar').getBoundingClientRect().top+scrollY-document.getElementById('mainTabs').offsetHeight-8;
-  scrollTo({top:Math.max(0,top),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  openCompare(nombre,rival);
 }
 
 function sortBy(key){
@@ -1254,7 +1275,7 @@ function renderOvertakes(){
   const groups=computeOvertakes();
   document.getElementById('ovList').innerHTML=groups.map(g=>`<section>
     <div class="ov-h">${g.label}</div>
-    ${g.list.length?`<div class="ov-grid">${g.list.map(o=>`<button type="button" class="ov-item" style="--c:${teamInk(TEAM_COLORS[o.win]?.[0]||'#888888',surface)}" data-teams="${[o.win,...o.losers.map(l=>l.n)].join('|')}" onclick="focusDuel(...this.dataset.teams.split('|'))" aria-label="${o.win} pasa del puesto ${o.w0} al ${o.w1} y adelanta a ${o.losers.map(l=>`${l.n}, que baja del ${l.l0} al ${l.l1}`).join(' y a ')}">
+    ${g.list.length?`<div class="ov-grid">${g.list.map(o=>`<button type="button" class="ov-item" style="--c:${teamInk(TEAM_COLORS[o.win]?.[0]||'#888888',surface)}" data-teams="${[o.win,...o.losers.map(l=>l.n)].join('|')}" onclick="openCompare(...this.dataset.teams.split('|').slice(0,2))" aria-label="${o.win} pasa del puesto ${o.w0} al ${o.w1} y adelanta a ${o.losers.map(l=>`${l.n}, que baja del ${l.l0} al ${l.l1}`).join(' y a ')}">
       <span class="ov-row ov-up"><img src="${logo(o.win)}" alt="" onerror="this.style.display='none'"><span class="n">${nick(o.win)}</span><span class="r">▲ ${ord(o.w0)} → ${ord(o.w1)}</span></span>
       ${o.losers.map((l,j)=>`<span class="ov-row ov-dn"><img src="${logo(l.n)}" alt="" onerror="this.style.display='none'"><span class="n">${nick(l.n)}</span><span class="r">▼ ${ord(l.l0)} → ${ord(l.l1)}</span></span>`).join('')}
     </button>`).join('')}</div>`:`<div class="ov-empty">Ninguno por ahora: el orden no ha cambiado desde el 1 de julio.</div>`}
@@ -1380,9 +1401,9 @@ function compareHTML(t1,t2,c1,c2,opts={}){
     const w2=r<0?'win':r>0?'lose':'';
     const r1=rankOf(f,t1), r2=rankOf(f,t2);
     return `<div class="crow">
-      <span class="cv l ${w1}" ${w1==='win'?'style="color:var(--pos)"':''}>${f.fmt?f.fmt(v1):v1??'—'}${r1!=='—'?rnk(r1):''}</span>
+      <span class="cv l ${w1}" ${w1==='win'?'style="color:var(--accent)"':''}>${f.fmt?f.fmt(v1):v1??'—'}${r1!=='—'?rnk(r1):''}</span>
       <span class="clbl">${f.label}${numOf(f,t1)===numOf(f,t2)?' <span class="ctie" title="Empate">=</span>':''}</span>
-      <span class="cv r ${w2}" ${w2==='win'?'style="color:var(--pos)"':''}>${r2!=='—'?`<span style="font-size:10px;color:var(--muted);margin-right:3px">(#${r2})</span>`:''}${f.fmt?f.fmt(v2):v2??'—'}</span>
+      <span class="cv r ${w2}" ${w2==='win'?'style="color:var(--accent)"':''}>${r2!=='—'?`<span style="font-size:10px;color:var(--muted);margin-right:3px">(#${r2})</span>`:''}${f.fmt?f.fmt(v2):v2??'—'}</span>
     </div>`;
   }).join('');
   // Contar duelos ganados sobre todos los bloques
@@ -1395,16 +1416,16 @@ function compareHTML(t1,t2,c1,c2,opts={}){
   const makeBlock=b=>`
     <div style="margin-bottom:14px">
       ${b.title!==null?`<div class="cmp-hdr" style="border-bottom:1px solid var(--border);margin-bottom:0">
-        <span class="cv l" style="color:${c1}">${abr(t1.nombre)}</span>
+        <span class="cv l">${abr(t1.nombre)}</span>
         <span class="clbl" style="font-size:10px;letter-spacing:1.5px;color:var(--text);font-weight:700">${b.title}</span>
-        <span class="cv r" style="color:${c2}">${abr(t2.nombre)}</span>
+        <span class="cv r">${abr(t2.nombre)}</span>
       </div>`:''}
       <div class="cmp-card">${makeRows(b.keys)}</div>
     </div>`;
   const head=(t,c)=>`
       <div class="chc" style="border-left:3px solid ${c};background:${c}0f">
         <img class="chc-logo" src="${logo(t.nombre,128)}" alt="" onerror="this.style.display='none'">
-        <div class="chc-name" style="color:${c}">${t.nombre}</div>
+        <div class="chc-name">${t.nombre}</div>
         <div class="chc-pts">${fmtN(t.puntos)}</div>
         <div class="chc-rank">Puesto #${t.rank}</div>
       </div>`;
@@ -1416,9 +1437,9 @@ function compareHTML(t1,t2,c1,c2,opts={}){
     <div class="cmp-blocks">
       <div class="cmp-block-full">${makeBlock(CMP_BLOCKS[0])}</div>
       <div class="cmp-block-full"><div class="cmp-card" style="margin-bottom:14px"><div class="crow">
-        <span class="cv l" style="color:${d1>=d2?'var(--pos)':c1};font-family:'Bebas Neue',sans-serif;font-size:22px">${d1}</span>
+        <span class="cv l" style="color:${d1>=d2?'var(--accent)':'var(--text-muted)'};font-family:'Bebas Neue',sans-serif;font-size:22px">${d1}</span>
         <span class="clbl" style="color:var(--text);font-weight:700">DUELOS GANADOS</span>
-        <span class="cv r" style="color:${d2>=d1?'var(--pos)':c2};font-family:'Bebas Neue',sans-serif;font-size:22px">${d2}</span>
+        <span class="cv r" style="color:${d2>=d1?'var(--accent)':'var(--text-muted)'};font-family:'Bebas Neue',sans-serif;font-size:22px">${d2}</span>
       </div></div></div>
       ${cols}
     </div>`;
@@ -1806,6 +1827,7 @@ function renderEvolucion(){
 // ── THEME ────────────────────────────────────────────────────────────────────
 const SVG_SUN=`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="vertical-align:-.1em" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
 const SVG_MOON=`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="vertical-align:-.1em" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+const SVG_CHART=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>`;
 const SVG_DL=`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="vertical-align:-.1em" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
 const SVG_LINK=`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.1em" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`;
 // Copia el enlace de la vista actual (Comparar lleva ?tab=comparar&t1=…&t2=…)
