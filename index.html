@@ -779,9 +779,9 @@ async function init() {
   if (!isNaN(d)) {
     const fmt = d.toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'});
     document.getElementById('headerMeta').innerHTML=
-      `30 franquicias <span id="ag-data-badge">Datos a: ${fmt}</span>`;
+      `30 franquicias · ${seasonName()} <span id="ag-data-badge">Datos a: ${fmt}</span>`;
   } else {
-    document.getElementById('headerMeta').innerHTML='30 franquicias';
+    document.getElementById('headerMeta').innerHTML=`30 franquicias · ${seasonName()}`;
   }
   COLUMNS.forEach(c=>COL_DEFAULTS[c.key]=c.on);
   document.getElementById('sortHint').textContent=TOUCH?'Toca una columna para ordenar, una fila para compararla con su vecino o el icono de la flecha para ver su gráfico':'Clic en una columna para ordenar, en una fila para compararla con su vecino o en la flecha para ver su gráfico';
@@ -1662,6 +1662,8 @@ function syncUrl(){
 // El año solo sirve de clave interna: a la vista, la foto en vivo se llama «Hoy».
 function seasonYear(){ const n=new Date(); return n.getFullYear()+(n.getMonth()>=6?1:0); }
 const LIVE_LABEL='Hoy';
+// «Temporada 2026-27» para la cabecera
+function seasonName(){ const y=seasonYear(); return `Temporada ${y-1}-${String(y).slice(2)}`; }
 const snapLabel=s=>s.live?LIVE_LABEL:String(s.year);
 const yearLabel=y=>y===seasonYear()?LIVE_LABEL:String(y);
 // Fecha de los datos en vivo («20 dic 2026»), para tooltips y notas
