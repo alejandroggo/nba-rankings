@@ -275,6 +275,13 @@ td{padding:var(--space-2) var(--space-3);white-space:nowrap;text-align:center;co
 .ov-dn{opacity:.72;}.ov-dn .r{color:var(--danger);}
 .ov-empty{font-size:var(--font-sm);color:var(--text-muted);padding:var(--space-3) 0;}
 .race-ch{position:relative;}
+.vt.on{background:var(--accent-light);border-color:var(--accent);color:var(--accent);}
+.vt-table{overflow-x:auto;margin-top:var(--space-3);}
+.vt-table table{width:100%;border-collapse:collapse;font-size:var(--font-sm);}
+.vt-table th{font-size:var(--font-xs);text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);padding:var(--space-2) var(--space-3);border-bottom:2px solid var(--accent);text-align:right;}
+.vt-table th:first-child,.vt-table td:first-child{text-align:left;}
+.vt-table td{padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums;}
+#gapCard .gap-ch[hidden],#raceWrap[hidden]{display:none;}
 .race-hint{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;}
 @media(prefers-reduced-motion:reduce){.ov-item{transition:none}.ov-item:hover{transform:none}}
 /* Selector de equipos en Evolución */
@@ -409,7 +416,7 @@ td.best-cell .nb,.best-cell .plbl{color:var(--best)!important;}
   <button class="tab active" id="tbtn-ranking" role="tab" aria-selected="true" tabindex="0" aria-controls="tab-ranking" onclick="switchTab('ranking',this)">Ranking</button>
   <button class="tab" id="tbtn-graficos" role="tab" aria-selected="false" tabindex="-1" aria-controls="tab-graficos" onclick="switchTab('graficos',this)">Gráficos</button>
   <button class="tab" id="tbtn-comparar" role="tab" aria-selected="false" tabindex="-1" aria-controls="tab-comparar" onclick="switchTab('comparar',this)">Comparar</button>
-  <button class="tab" id="tbtn-evolucion" role="tab" aria-selected="false" tabindex="-1" aria-controls="tab-evolucion" onclick="switchTab('evolucion',this)">Evolución</button>
+  <button class="tab" hidden id="tbtn-evolucion" role="tab" aria-selected="false" tabindex="-1" aria-controls="tab-evolucion" onclick="switchTab('evolucion',this)">Evolución</button>
 </nav>
 <main>
   <div id="loading" aria-busy="true"><p class="sr-only">Cargando rankings</p><div class="skel"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -490,9 +497,11 @@ td.best-cell .nb,.best-cell .plbl{color:var(--best)!important;}
             <select class="cmp-sel" id="gapA" aria-label="Primera franquicia" onchange="renderGapChart();syncUrl()"></select>
             <span class="vs">vs</span>
             <select class="cmp-sel" id="gapB" aria-label="Segunda franquicia" onchange="renderGapChart();syncUrl()"></select>
+            <button class="h-btn vt" type="button" onclick="toggleView('gap',this)" aria-pressed="false">Ver como tabla</button>
             <button class="h-btn" id="gapCopy" type="button" onclick="copyLink(this)" aria-label="Copiar enlace a este gráfico"></button>
           </div>
         </div>
+        <div id="gapTable" class="vt-table" hidden></div>
         <div class="ch gap-ch"><canvas id="cGap" role="img" aria-label="Puntos de las dos franquicias elegidas año a año"></canvas></div>
         <div class="gap-note">El hueco entre las dos líneas es la ventaja de cada año. Tramo discontinuo: temporada en curso.</div>
       </div>
@@ -509,9 +518,11 @@ td.best-cell .nb,.best-cell .plbl{color:var(--best)!important;}
       <div class="cc" id="raceCard" style="margin-bottom:18px">
         <div class="ov-head">
           <div><h2 class="ov-title">La carrera</h2><div class="csub" style="margin-bottom:0" id="raceSub">Puesto de las 30 franquicias cada 1 de julio y hoy (tramo discontinuo). Pasa el ratón por una línea para seguir a un equipo; haz clic para fijarlo.</div></div>
-          <button type="button" class="cbtn" id="raceClear" onclick="clearRace()" hidden>Quitar destacados</button>
+          <div style="display:flex;gap:6px"><button type="button" class="cbtn" id="raceClear" onclick="clearRace()" hidden>Quitar destacados</button>
+          <button class="h-btn vt" type="button" onclick="toggleView('race',this)" aria-pressed="false">Ver como tabla</button></div>
         </div>
         <p class="sr-only" id="raceSummary"></p>
+        <div id="raceTable" hidden></div>
         <div class="race-ch" id="raceWrap"><canvas id="cRace" role="img" aria-label="Puesto de cada franquicia año a año. Los adelantamientos aparecen listados encima."></canvas></div>
       </div>
     </div>
@@ -1157,6 +1168,25 @@ function gapHeadline(a,b,first,last){
   return `La ventaja de ${lead} sobre ${trail} ${how}`;
 }
 
+// Maqueta: cada gráfico se puede ver como tabla
+function toggleView(which,btn){
+  const on=btn.getAttribute('aria-pressed')!=='true';
+  btn.setAttribute('aria-pressed',String(on)); btn.classList.toggle('on',on); btn.textContent=on?'Ver gráfico':'Ver como tabla';
+  if(which==='gap'){
+    document.querySelector('#gapCard .gap-ch').hidden=on; document.querySelector('#gapCard .gap-note').hidden=on;
+    const t=document.getElementById('gapTable'); t.hidden=!on; if(on) renderGapTable();
+  } else {
+    document.getElementById('raceWrap').hidden=on;
+    const t=document.getElementById('raceTable'); t.hidden=!on;
+    if(on){ ['evoFilters','evoYears','evoPick','evolucionContent'].forEach(id=>t.appendChild(document.getElementById(id))); renderEvolucion(); }
+  }
+}
+function renderGapTable(){
+  const a=document.getElementById('gapA').value, b=document.getElementById('gapB').value;
+  const rows=buildSnaps().snaps.map(s=>{const fa=s.data?.find(d=>d.nombre===a), fb=s.data?.find(d=>d.nombre===b);
+    return fa&&fb?`<tr><td><b>${snapLabel(s)}</b></td><td>${fmtN(fa.puntos)}</td><td>${fmtN(fb.puntos)}</td><td><b>${fmtDelta(fa.puntos-fb.puntos)}</b></td></tr>`:'';}).join('');
+  document.getElementById('gapTable').innerHTML=`<table><thead><tr><th>Año</th><th>${nick(a)}</th><th>${nick(b)}</th><th>Ventaja</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
 function renderGapChart(){
   const a=document.getElementById('gapA').value, b=document.getElementById('gapB').value;
   const card=document.getElementById('gapCard');
