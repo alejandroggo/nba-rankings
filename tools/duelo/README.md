@@ -12,3 +12,12 @@ Genera la tarjeta 16:9 de un duelo del ranking de la mejor franquicia de la hist
 - Cuentas: temporada regular al ritmo actual con su tramo (80/70/50%), ronda de playoffs (anillo 15, Finales 10, final de conferencia 7, semis 5, 1.ª ronda 2, play-in 0,5, fuera -0,5) más 0,02 por victoria de playoffs y -0,02 por derrota, y premios (MVP 3, DPOY/ROY/COY 1, All-NBA 0,4, All-Star 0,1). La temporada se cuenta desde `base_temporada.json` (rankings del 10 jul 2026).
 - Necesita Python con `matplotlib` y `pillow`. La fuente Inter va en `fuentes/` (licencia OFL).
 - Logos de equipo: PNG sacados de los SVG de gtkacz/nba-logo-api (MIT). Esta carpeta no se publica en la web (`.vercelignore`).
+
+## Imagen de los tuits de puntos (`puntos.py`)
+
+    python tools/duelo/puntos.py duelo Raptors Clippers [--dias 3]
+    python tools/duelo/puntos.py temporada [--n 5]
+
+- `duelo`: dos equipos, la distancia hoy y cómo ha cambiado en los últimos días (duelo más ajustado, cambio de puesto o carrera por el #1), con el % de victorias de esta temporada de cada uno.
+- `temporada`: los que más puntos suman y los que más restan desde el inicio de la temporada; la Copa NBA se marca con *.
+- `--titulo` y `--subtitulo` para que la imagen diga lo mismo que el tuit. Para comparar con días anteriores usa el historial de git del repo (hace falta el historial completo, no un clon superficial) o, si no hay repo, la API de GitHub.
