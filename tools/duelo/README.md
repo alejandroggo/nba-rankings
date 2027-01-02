@@ -27,3 +27,7 @@ Genera la tarjeta 16:9 de un duelo del ranking de la mejor franquicia de la hist
 La pestaña «Duelos» y las páginas `/franquicia/…` usan las mismas cuentas, en `modelo.js` (raíz del repo). Si cambia una fórmula aquí, hay que cambiarla allí.
 
 Al empezar cada temporada hay que renovar `base_temporada.json` de esta carpeta y el de la raíz. El de la raíz lleva el año en que termina la temporada y, por equipo, `[victorias, derrotas, años, años en playoffs, temporadas de +50/70/80%]`. Mientras no se renueve, o cuando los tramos y rondas del curso ya estén sumados en el Sheet, la web oculta los escenarios sola.
+
+## Histórico desde 1947
+
+`historico.json` lleva los puntos y el puesto de cada franquicia al final de cada temporada desde 1947, y `historico_detalle.csv`, el desglose completo (lo lee la pestaña «Histórico» del Sheet con IMPORTDATA). Al cerrar cada temporada hay que añadir el año nuevo a los dos. `sinEquipo` marca a los Hornets en 2003 y 2004. Criterios: All-Star con el equipo del día del partido; liguilla de 1954 = primera ronda; los desempates de liga regular no son playoffs, salvo el de los Knicks de 1956, que cuenta como primera ronda perdida.

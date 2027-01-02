@@ -38,7 +38,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"WebSite","@id":"https://mejor-franquicia-nba.alejandroggo.com/#web","url":"https://mejor-franquicia-nba.alejandroggo.com/","name":"¿Cuál es la mejor franquicia de la historia de la NBA?","alternateName":"Ranking de la mejor franquicia de la historia de la NBA","description":"Ranking histórico de las 30 franquicias NBA basado en un sistema propio de puntuación: anillos, finales, playoffs, premios y temporada regular.","inLanguage":"es-ES","image":"https://mejor-franquicia-nba.alejandroggo.com/og-image.png","author":{"@id":"https://alejandroggo.com/#me"},"publisher":{"@id":"https://alejandroggo.com/#me"}},
- {"@type":"Dataset","name":"Ranking histórico de las franquicias NBA","description":"Puntos de las 30 franquicias NBA según un sistema propio que suma anillos, finales, playoffs, premios individuales y temporada regular, con foto cada 1 de julio desde 2021 y actualización diaria.","url":"https://mejor-franquicia-nba.alejandroggo.com/","inLanguage":"es-ES","creator":{"@id":"https://alejandroggo.com/#me"},"isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://mejor-franquicia-nba.alejandroggo.com/rankings.json"}]},
+ {"@type":"Dataset","name":"Ranking histórico de las franquicias NBA","description":"Puntos de las 30 franquicias NBA según un sistema propio que suma anillos, finales, playoffs, premios individuales y temporada regular, temporada a temporada desde 1947 y con actualización diaria.","url":"https://mejor-franquicia-nba.alejandroggo.com/","inLanguage":"es-ES","creator":{"@id":"https://alejandroggo.com/#me"},"isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://mejor-franquicia-nba.alejandroggo.com/rankings.json"}]},
  {"@type":"Person","@id":"https://alejandroggo.com/#me","name":"Alejandro Gaitán","url":"https://alejandroggo.com/","jobTitle":"Periodista NBA","sameAs":["https://x.com/alejandroggo","https://bsky.app/profile/alejandroggo.com","https://alejandroggo.substack.com","https://alejandrogaitan.com"]}
 ]}
 </script>
@@ -265,7 +265,7 @@ td{padding:var(--space-2) var(--space-3);white-space:nowrap;text-align:center;co
 /* Adelantamientos y carrera */
 .ov-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-3);flex-wrap:wrap;margin-bottom:var(--space-4);}
 .ov-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,3vw,32px);line-height:1.05;letter-spacing:.02em;}
-.ov-groups{display:grid;gap:var(--space-5);}
+.ov-groups{display:grid;gap:var(--space-5);}.ov-groups:has(.ov-det){gap:0;}.ov-groups:has(.ov-det) section{margin-bottom:var(--space-5);}
 .ov-h{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.04em;color:var(--text-muted);margin-bottom:var(--space-2);}
 .ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--space-3);}
 .ov-item{min-width:0;grid-template-columns:minmax(0,1fr);align-content:start;appearance:none;font:inherit;color:var(--text);text-align:left;cursor:pointer;display:grid;gap:var(--space-2);padding:var(--space-3);background:var(--surface-2);border:1px solid var(--border);border-left:4px solid var(--c,var(--accent));border-radius:var(--radius-md);transition:transform var(--transition),border-color var(--transition);}
@@ -397,6 +397,13 @@ td.best-cell .nb,.best-cell .plbl{color:var(--best)!important;}
 #simCard[hidden]{display:none;}
 /* Flecha en los desplegables: sin ella no se ve que se pueden abrir */
 .cmp-sel{padding-right:36px;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23808890' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+.per-bar{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-4);}
+.ov-det{border-top:1px solid var(--border);}
+.ov-det summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.04em;color:var(--text-muted);list-style:none;}
+.ov-det summary::-webkit-details-marker{display:none;}.ov-det summary:hover,.ov-det[open] summary{color:var(--text);}
+.ov-det summary span{font:600 12px Inter,sans-serif;background:var(--surface-2);border-radius:var(--radius-full);padding:2px 10px;}
+.ov-det .ov-grid{margin-bottom:var(--space-4);}
+#evoYears .fgrp:last-child{max-height:150px;overflow-y:auto;}
 /* === RESPONSIVE === */
 @media(max-width:700px){
   header,main,.ag-footer{padding:var(--space-5) var(--space-4);}
@@ -464,6 +471,7 @@ td.best-cell .nb,.best-cell .plbl{color:var(--best)!important;}
   .h-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;}#ag-data-badge{margin-left:0;}
   #compareResult>div:first-child .h-btn{flex:1;justify-content:center;}
   .ov-swipe{margin-bottom:var(--space-3);}
+  .per-bar{display:grid;grid-template-columns:1fr 1fr;}
   .du-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--space-4));padding:2px var(--space-4) var(--space-2);scroll-padding:0 var(--space-4);scrollbar-width:none;}
   .du-grid::-webkit-scrollbar{display:none;}
   .du-card{flex:0 0 84%;scroll-snap-align:start;}.du-card:only-child{flex-basis:100%;}
@@ -585,6 +593,7 @@ html{-webkit-text-size-adjust:100%;}
       <div class="gap-note" id="duNote"></div>
     </div>
     <div id="tab-graficos" class="section" role="tabpanel" tabindex="0" aria-labelledby="tbtn-graficos">
+      <div class="per-bar" role="group" aria-label="Periodo de los gráficos" id="perBar"></div>
       <div class="cc gap-card" id="gapCard" style="margin-bottom:18px">
         <div class="gap-head">
           <div><h2 class="gap-title" id="gapTitle">Ventaja en puntos</h2><div class="csub" id="gapSub" style="margin-bottom:0"></div></div>
@@ -602,10 +611,10 @@ html{-webkit-text-size-adjust:100%;}
       </div>
       <div class="cc" id="ovCard" style="margin-bottom:18px">
         <div class="ov-head">
-          <div><h2 class="ov-title">Adelantamientos</h2><div class="csub" style="margin-bottom:0"><span id="ovHint">Equipos que han pasado por delante de otro entre dos 1 de julio. Pulsa uno para compararlos.</span></div></div>
+          <div><h2 class="ov-title">Adelantamientos</h2><div class="csub" style="margin-bottom:0"><span id="ovHint">Equipos que han pasado por delante de otro de una temporada a otra. Pulsa uno para compararlos.</span></div></div>
           <div style="display:flex;gap:6px" role="group" aria-label="Periodo">
             <button type="button" class="cbtn on" id="ovBtn2" onclick="setOvAll(false)" aria-pressed="true">Últimos 2 años</button>
-            <button type="button" class="cbtn" id="ovBtnAll" onclick="setOvAll(true)" aria-pressed="false">Todo</button>
+            <button type="button" class="cbtn" id="ovBtnAll" onclick="setOvAll(true)" aria-pressed="false">Desde 1947</button>
           </div>
         </div>
         <div class="ov-groups" id="ovList"></div>
@@ -632,7 +641,7 @@ html{-webkit-text-size-adjust:100%;}
     <div id="tab-evolucion" class="section" role="tabpanel" tabindex="0" aria-labelledby="tbtn-evolucion">
       <div style="margin-bottom:14px">
         <h2 class="ov-title">Evolución histórica</h2>
-        <div class="csub" style="margin-bottom:0">Puntos y puesto de cada franquicia el <b>1 de julio</b> de cada año, al cierre de la temporada. La columna <b>Hoy</b> es la temporada en curso.</div>
+        <div class="csub" style="margin-bottom:0">Puntos y puesto de cada franquicia al cierre de cada temporada. La columna <b>Hoy</b> es la temporada en curso.</div>
       </div>
       <div id="evoFilters" style="margin-bottom:10px"></div>
       <div id="evoYears" style="margin-bottom:14px"></div>
@@ -806,6 +815,9 @@ let evoActiveYears=null;
 let filterConf=null, filterDiv=null, showExtinct=false, onlyExtinct=false;
 let chartGap=null, chartRace=null, racePinned=new Set(), raceHover=null, raceApply=null, ovAll=false;
 let evoTeams=new Set(), currentTab='ranking';
+// Años que enseñan los gráficos (historico.json llega hasta 1947, la primera temporada)
+const PERIODOS=[[2021,'Últimos años'],[2000,'Desde 2000'],[1980,'Desde 1980'],[1947,'Desde 1947']];
+let desde=2000;
 const GAP_DEF=['Los Angeles Lakers','Boston Celtics'];
 const COL_DEFAULTS={};
 const logoImgs={};
@@ -880,8 +892,8 @@ async function init() {
   }
   COLUMNS.forEach(c=>COL_DEFAULTS[c.key]=c.on);
   document.getElementById('sortHint').textContent=TOUCH?'Toca un equipo para ver su página, la flecha para su gráfico o el resto de la fila para compararlo con su vecino':'Clic en un equipo para ver su página, en la flecha para su gráfico, en el resto de la fila para compararlo con su vecino o en una columna para ordenar';
-  document.getElementById('ovHint').textContent=`Equipos que han pasado por delante de otro entre dos 1 de julio. ${TOUCH?'Toca':'Pulsa'} uno para compararlos.`;
-  preloadLogos();
+  document.getElementById('ovHint').textContent=`Equipos que han pasado por delante de otro de una temporada a otra. ${TOUCH?'Toca':'Pulsa'} uno para compararlos.`;
+  preloadLogos(); buildPeriodos();
   buildStats(); buildConfFilters(); buildColFilters(); refreshExtinctBtn(); renderTable(getCurrentData()); populateSelects(); setupScrollSync(); setupStickyTable(); buildEvoFilters();
   // Deeplink: ?t1=Los+Angeles+Lakers&t2=Boston+Celtics
   const params=new URLSearchParams(location.search);
@@ -900,6 +912,7 @@ async function init() {
   const ga=params.get('a'), gb=params.get('b');
   if(valid.has(ga)&&valid.has(gb)){ document.getElementById('gapA').value=ga; document.getElementById('gapB').value=gb; }
   let tab=params.get('tab');
+  if(PERIODOS.some(([y])=>y===+params.get('desde'))){ desde=+params.get('desde'); buildPeriodos(); }
   initDuelos(params);
   const raceTbl=tab==='evolucion'||params.get('tabla')==='carrera'||evoTeams.size>0;
   if(raceTbl) tab='graficos';
@@ -1280,14 +1293,15 @@ function pairInks(a,b,surface){
 }
 const rgba=(hex,a)=>{const [r,g,b]=hexRgb(hex);return `rgba(${r},${g},${b},${a})`;};
 
-function gapHeadline(a,b,first,last){
-  const A=`los ${nick(a)}`, B=`los ${nick(b)}`;
-  if(Math.sign(first.d)!==Math.sign(last.d)&&last.d!==0)
-    return `${last.d>0?A:B} ya superan a ${last.d>0?B:A}`.replace(/^l/,'L');
-  const lead=last.d>=0?A:B, trail=last.d>=0?B:A;
+function gapHeadline(a,b,first,last,pts){
+  const g=last.d>=0?a:b, p=last.d>=0?b:a, s=MOD.singular(g);
+  // Si se han turnado el mando, manda el último cambio
+  let i=pts.length-1; while(i>0&&Math.sign(pts[i-1].d)===Math.sign(last.d)) i--;
+  if(i>0) return i===pts.length-1?`${MOD.cap(MOD.con(g))} ya ${s?'supera':'superan'} ${MOD.con(p,'a')}`:`${MOD.cap(MOD.con(g))} ${s?'va':'van'} por delante ${MOD.con(p,'de')} desde ${pts[i].year}`;
+  const lead=MOD.con(g,'de'), trail=MOD.con(p);
   const r=Math.abs(last.d)/Math.max(Math.abs(first.d),1e-9);
   const how=r<.25?'casi ha desaparecido':r<=.6&&r>=.4?'se ha reducido a la mitad':r<.95?'se estrecha':r>1.05?'no deja de crecer':'se mantiene';
-  return `La ventaja de ${lead} sobre ${trail} ${how}`;
+  return `La ventaja ${lead} sobre ${trail} ${how}`;
 }
 
 // «Ver como tabla»: la ventaja como tabla año a año; La carrera con la tabla completa de Evolución
@@ -1330,15 +1344,15 @@ function renderGapChart(){
   const surface=v('--surface'), text=v('--text'), muted=v('--text-muted'), border=v('--border');
   const [ca,cb]=pairInks(a,b,surface);
 
-  document.getElementById('gapTitle').textContent=gapHeadline(a,b,first,last);
-  document.getElementById('gapSub').textContent=`Puntos de cada franquicia el 1 de julio de cada año, de ${first.year} a hoy`;
+  document.getElementById('gapTitle').textContent=gapHeadline(a,b,first,last,pts);
+  document.getElementById('gapSub').textContent=`Puntos de cada franquicia al final de cada temporada, de ${first.year} a hoy`;
   card.style.background=`radial-gradient(90% 70% at 100% 0%,${rgba(ca,.10)},transparent 70%),radial-gradient(90% 70% at 0% 100%,${rgba(cb,.08)},transparent 70%),${surface}`;
 
   const font='Inter,system-ui,-apple-system,sans-serif';
   const dash=ctx=>pts[ctx.p1DataIndex]?.live?[6,5]:undefined;
   const line=(key,col,fill)=>({label:nick(key===`a`?a:b),data:pts.map(p=>p[key]),
     borderColor:col,backgroundColor:col,borderWidth:3,tension:.35,
-    pointRadius:5,pointHoverRadius:7,pointBackgroundColor:col,pointBorderColor:surface,pointBorderWidth:2,
+    pointRadius:pts.length>12?0:5,pointHoverRadius:7,pointBackgroundColor:col,pointBorderColor:surface,pointBorderWidth:2,
     segment:{borderDash:dash},fill});
 
   // Diferencia de cada año, en una pastilla dentro del hueco entre líneas
@@ -1348,9 +1362,9 @@ function renderGapChart(){
     const narrow=ch.width<600;
     pts.forEach((p,i)=>{
       if(!ma[i]||!mb[i]) return;
-      if(narrow&&i!==0&&i!==pts.length-1) return;                         // en móvil, solo primera y última
+      if((narrow||pts.length>12)&&i!==0&&i!==pts.length-1) return;        // en móvil o con muchos años, solo primera y última
       const label=fmtN(Math.abs(p.d)), w=ctx.measureText(label).width+14, h=20, col=p.d>=0?ca:cb;
-      const x=Math.max(ma[i].x,w/2+2), y=(ma[i].y+mb[i].y)/2;
+      const x=Math.max(pts.length>12&&i===pts.length-1?ma[i].x-w/2-4:ma[i].x,w/2+2), y=(ma[i].y+mb[i].y)/2;
       ctx.fillStyle=surface; ctx.strokeStyle=col; ctx.lineWidth=1.5;
       ctx.beginPath(); ctx.roundRect(x-w/2,y-h/2,w,h,10); ctx.fill(); ctx.stroke();
       ctx.fillStyle=text; ctx.fillText(label,x,y+.5);
@@ -1377,8 +1391,8 @@ function renderGapChart(){
     ctx.restore();
   }};
 
-  const pad=Math.max(Math.abs(first.d),Math.abs(last.d),10)*.35;
   const all=pts.flatMap(p=>[p.a,p.b]);
+  const pad=Math.max(Math.abs(first.d)*.35,Math.abs(last.d)*.35,3.5,(Math.max(...all)-Math.min(...all))*(pts.length>12?.1:0));
   chartGap=new Chart(document.getElementById('cGap'),{type:'line',
     data:{labels:pts.map(p=>p.live?LIVE_LABEL:String(p.year)),datasets:[
       line('a',ca,{target:1,above:rgba(ca,.20),below:rgba(cb,.20)}),
@@ -1389,13 +1403,13 @@ function renderGapChart(){
       plugins:{legend:{display:false},tooltip:{usePointStyle:true,boxPadding:4,padding:10,
         titleFont:{family:font,weight:'700'},bodyFont:{family:font},footerFont:{family:font,weight:'600'},
         callbacks:{
-          title:i=>{const p=pts[i[0].dataIndex];return p.live?`Hoy (${liveDate()}) · temporada en curso`:`1 de julio de ${p.year}`;},
+          title:i=>{const p=pts[i[0].dataIndex];return p.live?`Hoy (${liveDate()}) · temporada en curso`:`Final de la temporada ${p.year-1}-${String(p.year).slice(2)}`;},
           label:i=>` ${i.dataset.label}: ${fmtN(i.parsed.y)}`,
           footer:i=>{const p=pts[i[0].dataIndex];return `Ventaja ${p.d>=0?nick(a):nick(b)}: ${fmtN(Math.abs(p.d))}`;}
         }}},
       scales:{
         x:{grid:{display:false},border:{color:border},ticks:{color:muted,font:{family:font,size:13,weight:'600'},maxRotation:0,autoSkip:false,
-          callback:function(val){const l=this.getLabelForValue(val);return this.chart.width<600?shortTick(l):l;}}},
+          callback:function(v,i){return yearTick(this.chart,i,this.chart.data.labels);}}},
         y:{display:false,min:Math.min(...all)-pad,max:Math.max(...all)+pad}}},
     plugins:[gapPills,endLogos]});
 }
@@ -1408,7 +1422,7 @@ function setOvAll(v){
   renderOvertakes();
 }
 function computeOvertakes(){
-  const {cy,snaps}=buildSnaps(), groups=[];
+  const {cy,snaps}=buildSnaps(1947), groups=[];
   for(let k=1;k<snaps.length;k++){
     const A=snaps[k-1], B=snaps[k], ra={}, rb={}, list=[];
     A.data.forEach(d=>ra[d.nombre]=d.rank); B.data.forEach(d=>rb[d.nombre]=d.rank);
@@ -1422,19 +1436,19 @@ function computeOvertakes(){
     cards.forEach(c=>c.losers.sort((p,q)=>p.l1-q.l1));
     groups.push({label:`Temporada ${A.year}-${String(B.year).slice(2)}${B.live?' · en curso':''}`,to:B.year,live:!!B.live,list:cards});
   }
-  return groups.filter(g=>ovAll||g.to>=cy-2).reverse();
+  return groups.filter(g=>ovAll||g.to>=cy-2).reverse().filter(g=>g.to>=cy-2||g.list.length);
 }
 function renderOvertakes(){
   const css=getComputedStyle(document.documentElement), surface=css.getPropertyValue('--surface-2').trim()||'#242938';
   const groups=computeOvertakes();
-  document.getElementById('ovList').innerHTML=groups.map(g=>`<section>
-    <div class="ov-h">${g.label}</div>
+  document.getElementById('ovList').innerHTML=groups.map((g,i)=>`${i<3?'<section>':`<details class="ov-det"><summary>${g.label}<span>${g.list.reduce((s,o)=>s+o.losers.length,0)}</span></summary>`}
+    ${i<3?`<div class="ov-h">${g.label}</div>`:''}
     ${g.list.length>1?`<div class="ov-swipe">Desliza para ver los ${g.list.length}</div>`:''}
     ${g.list.length?`<div class="ov-grid">${g.list.map(o=>`<button type="button" class="ov-item" style="--c:${teamInk(TEAM_COLORS[o.win]?.[0]||'#888888',surface)}" data-teams="${[o.win,...o.losers.map(l=>l.n)].join('|')}" onclick="openCompare(...this.dataset.teams.split('|').slice(0,2))" aria-label="${o.win} pasa del puesto ${o.w0} al ${o.w1} y adelanta a ${o.losers.map(l=>`${l.n}, que baja del ${l.l0} al ${l.l1}`).join(' y a ')}">
-      <span class="ov-row ov-up"><img src="${logo(o.win)}" alt="" onerror="this.style.display='none'"><span class="n">${nick(o.win)}</span><span class="r">▲ ${ord(o.w0)} → ${ord(o.w1)}</span></span>
-      ${o.losers.map((l,j)=>`<span class="ov-row ov-dn"><img src="${logo(l.n)}" alt="" onerror="this.style.display='none'"><span class="n">${nick(l.n)}</span><span class="r">▼ ${ord(l.l0)} → ${ord(l.l1)}</span></span>`).join('')}
+      <span class="ov-row ov-up"><img loading="lazy" src="${logo(o.win)}" alt="" onerror="this.style.display='none'"><span class="n">${nick(o.win)}</span><span class="r">▲ ${ord(o.w0)} → ${ord(o.w1)}</span></span>
+      ${o.losers.map((l,j)=>`<span class="ov-row ov-dn"><img loading="lazy" src="${logo(l.n)}" alt="" onerror="this.style.display='none'"><span class="n">${nick(l.n)}</span><span class="r">▼ ${ord(l.l0)} → ${ord(l.l1)}</span></span>`).join('')}
     </button>`).join('')}</div>`:`<div class="ov-empty">Ninguno por ahora: el orden no ha cambiado desde el 1 de julio.</div>`}
-  </section>`).join('');
+  ${i<3?'</section>':'</details>'}`).join('');
 }
 function focusDuel(...teams){
   racePinned=new Set(teams); raceApply?.();
@@ -1447,7 +1461,7 @@ function renderRace(){
     if(el) el.textContent='Las cinco primeras hoy: '+live.slice(0,5).map(d=>`${d.rank}. ${d.nombre}`).join(', ')+'.'; }
   chartRace?.destroy(); chartRace=null;
   const {snaps}=buildSnaps(), years=snaps.map(s=>s.year);
-  document.getElementById('raceSub').textContent=`Puesto de las 30 franquicias cada 1 de julio desde ${snaps[0].year}, y hoy (tramo discontinuo). En color, las 5 primeras. ${TOUCH?'Toca una línea para seguir a un equipo; vuelve a tocarla para soltarlo.':'Pasa el ratón por una línea para seguir a un equipo; haz clic para fijarlo.'}`;
+  document.getElementById('raceSub').textContent=`Puesto de cada franquicia al final de cada temporada desde ${snaps[0].year}, y hoy (tramo discontinuo). En color, las 5 primeras. ${TOUCH?'Toca una línea para seguir a un equipo; vuelve a tocarla para soltarlo.':'Pasa el ratón por una línea para seguir a un equipo; haz clic para fijarlo.'}`;
   const teams=[...snaps[snaps.length-1].data].sort((a,b)=>a.rank-b.rank).map(d=>d.nombre);
   const css=getComputedStyle(document.documentElement), v=n=>css.getPropertyValue(n).trim();
   const surface=v('--surface'), text=v('--text'), muted=v('--text-muted'), border=v('--border');
@@ -1455,8 +1469,9 @@ function renderRace(){
   const wrap=document.getElementById('raceWrap'); wrap.style.height=(teams.length*pitch+60)+'px';
   const ink=Object.fromEntries(teams.map(n=>[n,teamInk(TEAM_COLORS[n]?.[0]||'#888888',surface)]));
   const rk=n=>snaps.map(s=>s.data.find(d=>d.nombre===n)?.rank??null);
+  const muchos=snaps.length>12;
   const ds=teams.map(n=>({label:n,data:rk(n),borderColor:rgba(ink[n],.55),backgroundColor:ink[n],borderWidth:2.5,tension:.3,
-    pointRadius:3,pointHoverRadius:5,pointBackgroundColor:ink[n],pointBorderColor:surface,pointBorderWidth:1.5,spanGaps:false,
+    pointRadius:muchos?0:3,pointHoverRadius:5,pointBackgroundColor:ink[n],pointBorderColor:surface,pointBorderWidth:1.5,spanGaps:false,
     segment:{borderDash:ctx=>snaps[ctx.p1DataIndex]?.live?[5,4]:undefined}}));
 
   // Sin nada destacado, solo el top 5 actual va en color; el resto, en gris tenue
@@ -1469,7 +1484,7 @@ function renderRace(){
       const on=f.size?f.has(d.label):TOP.has(d.label), c=ink[d.label];
       d.borderColor=on?c:(f.size?rgba(c,.12):grey);
       d.pointBackgroundColor=on?c:(f.size?rgba(c,.12):grey);
-      d.borderWidth=on?(f.size?4.5:3):1.5; d.pointRadius=on?(f.size?5:3):(f.size?0:2); d.order=on?0:1;
+      d.borderWidth=on?(f.size?4.5:3):1.5; d.pointRadius=muchos?0:on?(f.size?5:3):(f.size?0:2); d.order=on?0:1;
     });
     chartRace.update('none');
     document.getElementById('raceClear').hidden=!racePinned.size;
@@ -1486,7 +1501,7 @@ function renderRace(){
         if(txt){ctx.fillStyle=text;ctx.textAlign='left';ctx.fillText(txt,x+sz+6,pt.y);}
       };
       if(R&&R.y!=null) draw(R,R.x+12,nick(d.label));
-      if(!narrow&&L&&L.y!=null) draw(L,L.x-12-sz);
+      if(!narrow&&L&&d.data[0]!=null) draw(L,L.x-12-sz);
     });
     ctx.restore();
   }};
@@ -1494,15 +1509,15 @@ function renderRace(){
     return Math.hypot(el.x-e.x,el.y-e.y)<22?ds[els[0].datasetIndex].label:null; };
   chartRace=new Chart(document.getElementById('cRace'),{type:'line',data:{labels:snaps.map(snapLabel),datasets:ds},
     options:{responsive:true,maintainAspectRatio:false,animation:false,
-      layout:{padding:{top:8,bottom:4,left:narrow?6:44,right:narrow?116:112}},
+      layout:{padding:{top:8,bottom:4,left:narrow?6:44,right:narrow?116:126}},
       interaction:{mode:'nearest',intersect:false},
       onHover:(e,els,ch)=>{const n=near(e,els); ch.canvas.style.cursor=n?'pointer':'default'; if(n!==raceHover){raceHover=n;raceApply();}},
       onClick:(e,els)=>{const n=near(e,els); if(!n) return; racePinned.has(n)?racePinned.delete(n):racePinned.add(n); raceApply();},
       plugins:{legend:{display:false},tooltip:{filter:i=>focused().has(i.dataset.label)||!focused().size,usePointStyle:true,padding:10,
         titleFont:{family:font,weight:'700'},bodyFont:{family:font},
         callbacks:{title:i=>i[0].dataset.label,label:i=>` ${i.label===LIVE_LABEL?`Hoy (${liveDate()})`:i.label}: ${ord(i.parsed.y)}`}}},
-      scales:{x:{offset:true,grid:{color:rgba(border,.5)},border:{display:false},ticks:{color:muted,font:{family:font,size:13,weight:'600'},maxRotation:0,autoSkip:false,
-          callback:function(val){const l=this.getLabelForValue(val);return this.chart.width<600?shortTick(l):l;}}},
+      scales:{x:{offset:true,grid:{display:snaps.length<=30,color:rgba(border,.5)},border:{display:false},ticks:{color:muted,font:{family:font,size:13,weight:'600'},maxRotation:0,autoSkip:false,
+          callback:function(v,i){return yearTick(this.chart,i,this.chart.data.labels);}}},
         y:{display:false,reverse:true,min:.5,max:teams.length+.5}}},
     plugins:[ends]});
   raceApply();
@@ -1813,6 +1828,7 @@ function syncUrl(){
   }
   if(currentTab==='graficos'&&raceTableOn()){ p.set('tabla','carrera'); if(evoTeams.size) p.set('equipos',[...evoTeams].join(',')); }
   if(currentTab==='graficos'){
+    if(desde!==2000) p.set('desde',desde);
     const a=document.getElementById('gapA').value, b=document.getElementById('gapB').value;
     if(a&&b&&(a!==GAP_DEF[0]||b!==GAP_DEF[1])){p.set('a',a);p.set('b',b);}
   }
@@ -1839,11 +1855,28 @@ const yearLabel=y=>y===seasonYear()?LIVE_LABEL:String(y);
 const liveDate=()=>{ const d=new Date(DB?.actualizado); return isNaN(d)?'':d.toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'}); };
 // En pantallas estrechas los años se abrevian ('24); «Hoy» se deja tal cual
 const shortTick=l=>/^\d{4}$/.test(l)?`'${l.slice(2)}`:l;
-function buildSnaps(){
+function buildPeriodos(){
+  document.getElementById('perBar').innerHTML=PERIODOS.map(([y,l])=>`<button type="button" class="cbtn${y===desde?' on':''}" aria-pressed="${y===desde}" onclick="setDesde(${y})">${l}</button>`).join('');
+}
+function setDesde(y){
+  desde=y; evoActiveYears=null; evoSort={year:null,key:null,asc:true}; buildPeriodos();
+  if(chartsInited){ renderGapChart(); renderRace(); if(document.getElementById('gapView').getAttribute('aria-pressed')==='true') renderGapTable(); if(raceTableOn()) renderEvolucion(); }
+  syncUrl();
+}
+// Con muchos años, el eje solo marca algunos: el primero, el último y cada 5 o 10
+function yearTick(chart,i,labels){
+  const n=labels.length, l=labels[i], narrow=chart.width<600;
+  if(n<=(narrow?8:14)) return narrow?shortTick(l):l;
+  if(i===n-1) return l;
+  const step=n>(narrow?30:45)?(narrow?20:10):(narrow?10:5), hueco=Math.ceil(n/(narrow?9:20));
+  if(i===0) return narrow?shortTick(l):l;
+  return +l%step===0&&i>=hueco&&n-1-i>=hueco?(narrow?shortTick(l):l):'';
+}
+function buildSnaps(ini=desde){
   const cy=seasonYear();
   const live=[...DB.franquicias].filter(d=>!d.extinta).sort((a,b)=>b.puntos-a.puntos)
     .map((d,i)=>({nombre:d.nombre,puntos:d.puntos,rank:i+1}));
-  const hist=DB.historico?DB.historico.snapshots.filter(s=>s.year!==cy):[];
+  const hist=DB.historico?DB.historico.snapshots.filter(s=>s.year!==cy&&s.year>=ini):[];
   const snaps=[...hist,{year:cy,data:live,live:true}].sort((a,b)=>a.year-b.year);
   return {cy,live,snaps};
 }
@@ -1924,7 +1957,7 @@ function renderEvolucion(){
   const {live:liveData,snaps}=buildSnaps();
 
   const years=snaps.map(s=>s.year);
-  if(!evoActiveYears) evoActiveYears=new Set(years);
+  if(!evoActiveYears) evoActiveYears=new Set(years.slice(-7));
   const visibleYears=years.filter(y=>evoActiveYears.has(y));
 
   // Índice: year → map nombre→{puntos,rank}
@@ -2049,7 +2082,7 @@ function renderEvolucion(){
   html+='</tbody></table></div>';
   html+=`<div class="info-block" style="margin-top:10px">
     <div class="info-title">Nota</div>
-    <span>La columna <b>Hoy</b> se actualiza cada día con la temporada en curso. Los años anteriores corresponden al dato del <b>1 de julio</b> de cada temporada.</span>
+    <span>La columna <b>Hoy</b> se actualiza cada día con la temporada en curso. Los años anteriores son el dato al cierre de cada temporada.</span>
   </div>`;
   el.innerHTML=html;
 }
