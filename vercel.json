@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/franquicia/:slug", "destination": "/api/franquicia?slug=:slug" }
+  ],
+  "functions": {
+    "api/franquicia.js": { "includeFiles": "{rankings,historico,base_temporada}.json" }
+  }
+}
