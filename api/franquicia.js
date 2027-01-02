@@ -29,7 +29,7 @@ function datos() {
 }
 
 function evolucion(f, { hist, temporada }) {
-  const p = hist.filter(s => s.year !== temporada).map(s => {
+  const p = hist.filter(s => s.year !== temporada).slice(-6).map(s => {
     const o = [...s.data].sort((a, b) => b.puntos - a.puntos), i = o.findIndex(x => x.nombre === f.nombre);
     return i < 0 ? null : { l: String(s.year), v: o[i].puntos, r: i + 1 };
   }).filter(Boolean);
@@ -41,6 +41,21 @@ function evolucion(f, { hist, temporada }) {
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.slice(0, k).join(' ')}"/><polyline class="live" points="${pts.slice(k - 1).join(' ')}"/></svg>
     ${p.map((q, i) => `<span class="pt" style="left:${x(i).toFixed(2)}%;top:${y(q.v).toFixed(2)}%"><b>${f1(q.v)}</b></span>`).join('')}
   </div><div class="evo-x" aria-hidden="true">${p.map(q => `<span><b>${q.l}</b>#${q.r}</span>`).join('')}</div>` };
+}
+
+// Puesto al final de cada temporada, desde la primera de la franquicia
+function historia(f, { hist, temporada }) {
+  const p = hist.filter(s => s.year !== temporada).map(s => { const x = s.data.find(d => d.nombre === f.nombre); return x && { y: s.year, v: x.puntos, r: x.rank, n: s.data.length, off: x.sinEquipo }; }).filter(Boolean);
+  p.push({ y: temporada, v: f.puntos, r: f.rank, n: 30, hoy: true });
+  const k = p.length - 1, x = i => i / k * 100, max = Math.max(...p.map(q => q.r)), min = Math.min(...p.map(q => q.r)), sp = Math.max(max - min, 1);
+  const y = r => 8 + (r - min) / sp * 84, lab = q => q.hoy ? 'hoy' : String(q.y);
+  const tramo = r => { const a = p.filter(q => q.r === r); return a.length === 1 ? (a[0].hoy ? 'hoy' : `en ${a[0].y}`) : `${a.length} temporadas, la última ${a[a.length - 1].hoy ? 'hoy' : `en ${a[a.length - 1].y}`}`; };
+  const ticks = p.map((q, i) => ({ q, i })).filter(({ q, i }) => i === 0 || i === k || (q.y % (k > 45 ? 20 : 10) === 0 && x(i) > 20 && x(i) < 84));
+  return `<div class="his" role="img" aria-label="Puesto de ${esc(nick(f.nombre))} al final de cada temporada desde ${p[0].y}. Mejor puesto: ${min}. Peor: ${max}."><span class="hy" style="top:${y(min)}%">#${min}</span>${max > min ? `<span class="hy" style="top:${y(max)}%">#${max}</span>` : ''}
+    <div class="hp"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M0 ${y(min)}H100${max > min ? `M0 ${y(max)}H100` : ''}"/><polyline points="${p.map((q, i) => `${x(i).toFixed(2)},${y(q.r).toFixed(2)}`).join(' ')}"/></svg></div></div>
+  <div class="hx" aria-hidden="true">${ticks.map(({ q, i }) => `<span style="left:${x(i).toFixed(2)}%"${i === 0 ? ' class="a"' : i === k ? ' class="z"' : ''}>${q.hoy ? 'Hoy' : q.y}</span>`).join('')}</div>
+  <p class="hs"><b>Mejor puesto: #${min}</b> (${tramo(min)})${max > min ? ` · <b>Peor: #${max}</b> (${tramo(max)})` : ''}</p>
+  <details class="grp"><summary><span class="gn">Ver todos los años</span></summary><table><thead><tr><th>Temporada</th><th>Puntos</th><th>Cambio</th><th>Puesto</th></tr></thead><tbody>${p.map((q, i) => `<tr><td>${q.y - 1}-${String(q.y).slice(2)}${q.hoy ? ' (hoy)' : q.off ? ' (sin equipo)' : ''}</td><td>${f1(q.v)}</td><td>${i ? sgn(q.v - p[i - 1].v) : '—'}</td><td>#${q.r} de ${q.n}</td></tr>`).reverse().join('')}</tbody></table></details>`;
 }
 
 function desgloseHTML(f, teams) {
@@ -102,7 +117,8 @@ export function pagina(s) {
 <main class="wrap">
 <section class="kpis">${kpi(anillos, anillos === 1 ? 'anillo' : 'anillos')}${kpi(fin, fin === 1 ? 'Final jugada' : 'Finales jugadas', `${v('finals')} ${v('finals') === 1 ? 'perdida' : 'perdidas'}`)}${kpi(v('mvp'), 'MVP')}${kpi(f1(v('pct_po')) + ' %', 'años en playoffs', `${v('anos_po')} de ${v('anos')}`)}${t ? kpi(f1(t.p * 100) + ' %', 'victorias esta temporada', `${t.w}-${t.l} · #${modelo.puesto(n)} de su conferencia`) : ''}</section>
 <section class="card"><h2>De dónde salen sus puntos</h2><p class="sub">Toca cada bloque para ver el detalle. El puesto compara ese bloque con el de las otras 29 franquicias.</p>${desgloseHTML(f, teams)}</section>
-<section class="card"><h2>Evolución</h2><p class="sub">Puntos y puesto cada 1 de julio y hoy (tramo discontinuo)</p>${evo.html}</section>
+<section class="card"><h2>Su puesto en la historia</h2><p class="sub">Al final de cada temporada, entre las franquicias que existían ese año</p>${historia(f, D)}</section>
+<section class="card"><h2>Últimos años</h2><p class="sub">Puntos y puesto al final de cada temporada y hoy (tramo discontinuo)</p>${evo.html}</section>
 <section><h2>Sus rivales más cercanos</h2><div class="rivs">${vec.map(o => rival(f, o, modelo)).join('')}</div>${modelo ? `<p class="note">Cálculo con la temporada regular al ritmo actual y sin contar premios. <a href="/?tab=duelos">Prueba otros escenarios</a>.</p>` : ''}</section>
 <aside class="cta"><img src="/la-otra-nba.png" alt="" width="64" height="64"><div><h2>Suscríbete a La otra NBA</h2><p>La newsletter de Alejandro Gaitán sobre la NBA en español. Gratis, en tu correo.</p></div><a href="https://alejandroggo.com/subscribe?utm_source=mejor-franquicia-nba&amp;utm_medium=web&amp;utm_campaign=franquicia" target="_blank" rel="noopener">Suscribirme</a></aside>
 <nav aria-label="Todas las franquicias"><h2>Todas las franquicias</h2><div class="all">${teams.map(o => `<a href="${url(o.nombre)}"${o === f ? ' aria-current="page"' : ''}><span>#${o.rank}</span>${img(o.nombre, 24)}${esc(nick(o.nombre))}</a>`).join('')}</div></nav>
