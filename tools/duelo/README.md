@@ -31,3 +31,5 @@ Al empezar cada temporada hay que renovar `base_temporada.json` de esta carpeta 
 ## Histórico desde 1947
 
 `historico.json` lleva los puntos y el puesto de cada franquicia al final de cada temporada desde 1947, y `historico_detalle.csv`, el desglose completo (lo lee la pestaña «Histórico» del Sheet con IMPORTDATA). Al cerrar cada temporada hay que añadir el año nuevo a los dos. `sinEquipo` marca a los Hornets en 2003 y 2004. Criterios: All-Star con el equipo del día del partido; liguilla de 1954 = primera ronda; los desempates de liga regular no son playoffs, salvo el de los Knicks de 1956, que cuenta como primera ronda perdida.
+
+El selector de temporada de la pestaña Ranking sale de los dos archivos: los años, de `historico.json`; el desglose, de `historico_detalle.csv`, que solo se descarga al elegir uno. Enlace directo: `/?ano=1998` (temporada 1997-98).

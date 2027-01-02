@@ -175,6 +175,15 @@ main{padding:var(--space-6) var(--space-10) var(--space-8);}.section{display:non
 .srch{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:var(--space-2) var(--space-3);font-family:inherit;font-size:var(--font-sm);width:200px;outline:none;border-radius:var(--radius-md);min-height:44px;transition:border-color var(--transition);}
 .srch::placeholder{color:var(--text-muted);}
 .hint{font-size:var(--font-xs);color:var(--text-muted);}
+.year-bar{margin-bottom:var(--space-4);}
+.yr-pick{display:flex;align-items:center;gap:var(--space-2);}
+.yr-pick label{font-size:var(--font-sm);font-weight:600;white-space:nowrap;margin-right:var(--space-1);}
+.yr-pick .cmp-sel{width:auto;min-width:150px;font-weight:600;}
+.yr-pick .h-btn{min-height:44px;min-width:44px;justify-content:center;font-size:var(--font-sm);}
+.yr-pick .h-btn:disabled{opacity:.35;cursor:default;pointer-events:none;}
+#yearNow[hidden]{display:none;}
+.yr-note{margin:var(--space-2) 0 0;font-size:var(--font-sm);line-height:1.45;color:var(--text-muted);}
+#tab-ranking.hist :is(#fgExt,#sortHint){display:none;}
 /* === TABLE WRAPPER === */
 .tw-top{overflow-x:auto;border:1px solid var(--border);border-bottom:none;height:18px;}
 .tw-top::-webkit-scrollbar{height:10px;}.tw-top::-webkit-scrollbar-thumb{background:var(--border);border-radius:var(--radius-full);}.tw-top::-webkit-scrollbar-track{background:var(--surface-2);}
@@ -452,6 +461,8 @@ td.best-cell .nb,.best-cell .plbl{color:var(--best)!important;}
   .tw-top{display:none;}
   #filtBtn{display:inline-flex;min-height:44px;font-size:var(--font-sm);}#filtBtn.on{background:var(--accent-light);border-color:var(--accent);color:var(--accent);}
   .controls .srch{flex:1;width:auto;min-width:0;}
+  .year-bar{order:-4;margin-bottom:var(--space-3);}
+  .yr-pick .cmp-sel{flex:1;min-width:0;}#yearNow{display:none;}
   #tab-ranking:not(.filt-open) :is(#confBar,#colPanel,#resetColBtn,#sortHint){display:none;}
   #confBar,#sortHint{flex-basis:100%;}
   /* 16 px: con menos, el iPhone amplía la página al tocar el campo */
@@ -552,6 +563,16 @@ html{-webkit-text-size-adjust:100%;}
       </div>
       <!-- Edit 13: bloque de texto TBD -->
       <div id="textBlockTop" style="display:none"></div>
+      <div class="year-bar" id="yearBar">
+        <div class="yr-pick">
+          <label for="yearSel">Ranking de</label>
+          <button type="button" class="h-btn" id="yearPrev" aria-label="Temporada anterior" onclick="stepYear(-1)">‹</button>
+          <select class="cmp-sel" id="yearSel" onchange="setRankYear(+this.value||null)"></select>
+          <button type="button" class="h-btn" id="yearNext" aria-label="Temporada siguiente" onclick="stepYear(1)">›</button>
+          <button type="button" class="h-btn" id="yearNow" onclick="setRankYear(null)" hidden>Volver a hoy</button>
+        </div>
+        <p class="yr-note" id="yearNote" aria-live="polite" hidden></p>
+      </div>
       <div class="controls">
         <input class="srch" type="text" id="search" placeholder="Buscar franquicia…" oninput="filterTable()" aria-label="Buscar franquicia">
         <button type="button" class="h-btn" id="filtBtn" aria-expanded="false" aria-controls="confBar colPanel" onclick="toggleFilters()">Filtros</button>
@@ -893,7 +914,7 @@ async function init() {
   COLUMNS.forEach(c=>COL_DEFAULTS[c.key]=c.on);
   document.getElementById('sortHint').textContent=TOUCH?'Toca un equipo para ver su página, la flecha para su gráfico o el resto de la fila para compararlo con su vecino':'Clic en un equipo para ver su página, en la flecha para su gráfico, en el resto de la fila para compararlo con su vecino o en una columna para ordenar';
   document.getElementById('ovHint').textContent=`Equipos que han pasado por delante de otro de una temporada a otra. ${TOUCH?'Toca':'Pulsa'} uno para compararlos.`;
-  preloadLogos(); buildPeriodos();
+  preloadLogos(); buildPeriodos(); buildYearSel();
   buildStats(); buildConfFilters(); buildColFilters(); refreshExtinctBtn(); renderTable(getCurrentData()); populateSelects(); setupScrollSync(); setupStickyTable(); buildEvoFilters();
   // Deeplink: ?t1=Los+Angeles+Lakers&t2=Boston+Celtics
   const params=new URLSearchParams(location.search);
@@ -916,22 +937,24 @@ async function init() {
   initDuelos(params);
   const raceTbl=tab==='evolucion'||params.get('tabla')==='carrera'||evoTeams.size>0;
   if(raceTbl) tab='graficos';
+  if(!tab&&params.get('ano')) await setRankYear(+params.get('ano'));
   if(['graficos','comparar','duelos'].includes(tab)) switchTab(tab,document.getElementById('tbtn-'+tab));
   if(raceTbl) toggleView('race',document.getElementById('raceView'));
 }
 
 // ── STAT CARDS ──────────────────────────────────────────────────────────────
 function buildStats() {
-  const f=DB.franquicias;
-  const leader=f[0];
-  const totalG=f.reduce((s,d)=>s+(d.games||0),0);
-    const mostChamp=f.reduce((a,b)=>(a.champ||0)>(b.champ||0)?a:b);
-  const max80=Math.max(...f.map(d=>d.pct_80||0));
-  const top80=f.filter(d=>(d.pct_80||0)>=max80);
+  const f=rows().filter(d=>!d.extinta);
+  const leader=f.reduce((a,b)=>b.puntos>a.puntos?b:a);
+  const top=k=>{ const max=Math.max(...f.map(d=>d[k]||0)); return {max,t:f.filter(d=>(d[k]||0)===max).map(d=>d.nombre)}; };
+  const names=t=>t.length===1?t[0]:t.length<=4?t.map(abr).join(' · '):`${t.length} franquicias`;
+  const ch=top('champ');
+  // En los primeros años nadie tenía aún temporadas del 80 %: se baja al tramo siguiente
+  const [bk,bl]=[['pct_80','+80%'],['pct_70','+70%'],['pct_50','+50%']].find(([k])=>top(k).max>0)||['pct_80','+80%'], b=top(bk);
   const cards=[
-    {label:'Franquicia líder',          val:fmtN(leader.puntos),              sub:leader.nombre,                            team:leader.nombre},
-    {label:'Más anillos',               val:mostChamp.champ,                        sub:mostChamp.nombre,                         team:mostChamp.nombre},
-    {label:'Temp. con +80% victorias',  val:max80,                                  sub:top80.map(d=>abr(d.nombre)).join(' · '),  team:top80[0]?.nombre, teams:top80.map(d=>d.nombre)},
+    {label:'Franquicia líder', val:fmtN(leader.puntos), sub:leader.nombre, team:leader.nombre},
+    {label:'Más anillos', val:ch.max, sub:names(ch.t), team:ch.t[0], teams:ch.t.slice(0,4)},
+    {label:`Temp. con ${bl} victorias`, val:b.max, sub:names(b.t), team:b.t[0], teams:b.t.slice(0,4)},
   ];
   const tcol=n=>TEAM_COLORS[n]?.[0]||'var(--accent)';
   // Cifra en el color del equipo, aclarado u oscurecido para leerse en claro y en oscuro
@@ -1056,7 +1079,7 @@ function buildConfFilters(){
     btn.onclick=()=>{ filterDiv=filterDiv===div?null:div; filterConf=filterDiv?DIV_CONF[filterDiv]:null; refreshConfBtns(); renderTable(getCurrentData()); };
     bar.appendChild(btn);
   });
-  bar=grp('Extintas');
+  bar=grp('Extintas'); bar.id='fgExt';
   const extBtn=document.createElement('button');
   extBtn.id='extinctBtn'; extBtn.className='cbtn'; extBtn.textContent='Incluir';
   extBtn.onclick=()=>{
@@ -1095,10 +1118,65 @@ function refreshConfBtns(){
   });
 }
 
+// ── RANKING DE OTROS AÑOS ───────────────────────────────────────────────────
+// historico_detalle.csv tiene el desglose de cada franquicia al final de cada temporada.
+// Solo se descarga cuando alguien elige un año. rankYear = null es el ranking de hoy.
+const FIRST_YEAR=1947;
+let rankYear=null, yearRows={}, detalle=null;
+const rows=()=>rankYear?yearRows[rankYear]:DB.franquicias;
+const seasonOf=y=>`${y-1}-${String(y).slice(2)}`;
+const CSV_KEYS=['','rank','nombre','puntos','champ','finals','conf_fin','conf_sf','primera_ronda','play_in','copa','pct_80','pct_70','pct_50','pct_menos20','mvp','dpoy','roy','coy','A-STAR','A-NBA','anos','anos_po','wins','loses','WINS','LOSES'];
+const histYears=()=>(DB.historico?.snapshots||[]).map(s=>s.year).sort((a,b)=>b-a);
+
+function buildYearSel(){
+  const ys=histYears();
+  if(!ys.length){ document.getElementById('yearBar').hidden=true; return; }
+  document.getElementById('yearSel').innerHTML='<option value="">Hoy</option>'+ys.map(y=>`<option value="${y}">${seasonOf(y)}</option>`).join('');
+  refreshYearBar();
+}
+async function loadDetalle(){
+  if(detalle) return;
+  const res=await fetch('historico_detalle.csv'); if(!res.ok) throw new Error(`HTTP ${res.status}`);
+  const by={};
+  (await res.text()).trim().split(/\r?\n/).slice(1).forEach(l=>{
+    const v=l.split(','), d={}; CSV_KEYS.forEach((k,i)=>{ if(k) d[k]=k==='nombre'?v[i]:+v[i]; });
+    d.games=d.wins+d.loses; d.wl_pct=d.games?d.wins/d.games:null;
+    d.GAMES=d.WINS+d.LOSES; d['W-L%']=d.GAMES?d.WINS/d.GAMES:null;
+    d.pct_po=d.anos?d.anos_po/d.anos*100:null;
+    (by[+v[0]]??=[]).push(d);
+  });
+  for(const y in by){
+    const prev=new Map((by[y-1]||[]).map(d=>[d.nombre,d]));
+    by[y].forEach(d=>{ const p=prev.get(d.nombre); if(p){ d.d_jul_pts=d.puntos-p.puntos; d.d_jul_rank=p.rank-d.rank; } });
+  }
+  detalle=by;
+}
+async function setRankYear(y){
+  if(y&&!histYears().includes(y)) y=null;
+  if(y) try{ await loadDetalle(); if(!detalle[y]) throw 0; yearRows[y]??=[...detalle[y]]; }
+  catch(e){ refreshYearBar(); const n=document.getElementById('yearNote'); n.hidden=false; n.textContent='No se ha podido cargar ese año. Prueba otra vez.'; return; }
+  rankYear=y; selectedTeam=null;
+  if(y&&(showExtinct||onlyExtinct)){ showExtinct=onlyExtinct=false; refreshExtinctBtn(); }
+  document.getElementById('tab-ranking').classList.toggle('hist',!!y);
+  refreshYearBar(); sortRows(); buildStats(); renderTable(getCurrentData());
+  if(currentTab==='ranking') syncUrl();
+}
+function stepYear(d){
+  const o=[...histYears()].reverse().concat(null), i=o.indexOf(rankYear)+d;
+  if(i>=0&&i<o.length) setRankYear(o[i]);
+}
+function refreshYearBar(){
+  const g=id=>document.getElementById(id), y=rankYear;
+  g('yearSel').value=y||''; g('yearPrev').disabled=y===histYears().at(-1); g('yearNext').disabled=!y; g('yearNow').hidden=!y; g('yearNote').hidden=!y;
+  if(!y) return;
+  const off=DB.historico.snapshots.find(s=>s.year===y).data.filter(d=>d.sinEquipo).map(d=>nick(d.nombre));
+  g('yearNote').textContent=`Así estaba el ranking al final de la temporada ${seasonOf(y)}, con las ${yearRows[y].length-off.length} franquicias de hoy que ya jugaban y su nombre actual.`+(off.length?` Los ${off.join(' y ')} conservan sus puntos, pero ese año no tenían equipo.`:'');
+}
+
 // ── TABLE ───────────────────────────────────────────────────────────────────
 function getCurrentData(){
   const q=document.getElementById('search').value.toLowerCase();
-  let data=DB.franquicias.filter(d=>d.nombre?.toLowerCase().includes(q));
+  let data=rows().filter(d=>d.nombre?.toLowerCase().includes(q));
   if(onlyExtinct) data=data.filter(d=>d.extinta);
   else if(!showExtinct) data=data.filter(d=>!d.extinta);
   if(filterDiv)        data=data.filter(d=>DIVISIONS[filterDiv].includes(d.nombre));
@@ -1109,10 +1187,10 @@ function getCurrentData(){
 function filterTable(){ renderTable(getCurrentData()); }
 
 function renderTable(data){
-  const vis=COLUMNS.filter(c=>c.always||c.on);
-  const maxPts=Math.max(...DB.franquicias.map(d=>parseFloat(d.puntos)||0));
+  const vis=COLUMNS.filter(c=>(c.always||c.on)&&!(c.key==='d_jul'&&rankYear===FIRST_YEAR));
+  const maxPts=Math.max(...rows().map(d=>parseFloat(d.puntos)||0));
   // Mejor valor de cada columna según su sentido (más es mejor / menos es mejor / neutra)
-  const active=DB.franquicias.filter(d=>!d.extinta), colBest={};
+  const active=rows().filter(d=>!d.extinta), colBest={};
   COLUMNS.filter(c=>!['rank','nombre'].includes(c.key)&&c.better!=='none').forEach(c=>{
     const vals=active.map(d=>numOf(c,d));
     if(c.better==='low'){
@@ -1132,7 +1210,7 @@ function renderTable(data){
   }
   const sc=k=>(sepKeys.has(k)?' sep-r':'')+(k==='rank'?' stk c-rank':k==='nombre'?' stk c-name':'');
   document.getElementById('tableHead').innerHTML='<tr>'+vis.map(c=>
-    `<th class="${sortKey===c.key?'sorted':''}${sc(c.key)}" onclick="sortBy('${c.key}')" aria-sort="${sortKey===c.key?(sortAsc?'ascending':'descending'):'none'}">${c.label}<span class="sico" aria-hidden="true">${sortKey===c.key?(sortAsc?'↑':'↓'):'↕'}</span></th>`
+    `<th class="${sortKey===c.key?'sorted':''}${sc(c.key)}" onclick="sortBy('${c.key}')" aria-sort="${sortKey===c.key?(sortAsc?'ascending':'descending'):'none'}">${rankYear&&c.key==='d_jul'?'Frente a '+(rankYear-1):c.label}<span class="sico" aria-hidden="true">${sortKey===c.key?(sortAsc?'↑':'↓'):'↕'}</span></th>`
   ).join('')+'</tr>';
   document.getElementById('tableBody').innerHTML=data.map((d,i)=>{
     const rankColor=!d.extinta&&d.rank<=3?'var(--accent)':'';
@@ -1203,20 +1281,25 @@ function openCompare(a,b){
 }
 // Abre Gráficos con el equipo frente al de justo delante (el 1.º, frente al 2.º) y lo destaca en La carrera
 function openTeamChart(nombre){
-  const act=DB.franquicias.filter(d=>!d.extinta).sort((a,b)=>a.rank-b.rank);
+  // Desde un año pasado: el rival de entonces y un periodo que incluya ese año
+  const per=rankYear&&rankYear<desde?PERIODOS.find(([y])=>y<=rankYear)[0]:null;
+  const act=rows().filter(d=>!d.extinta).sort((a,b)=>a.rank-b.rank);
   const i=act.findIndex(d=>d.nombre===nombre), rival=(act[i-1]||act[i+1])?.nombre;
   if(i<0||!rival) return;
   const [a,b]=i===0?[nombre,rival]:[rival,nombre];
   document.getElementById('gapA').value=a; document.getElementById('gapB').value=b;
   racePinned=new Set([nombre]);
   const was=chartsInited;
+  if(per){ desde=per; buildPeriodos(); }
   switchTab('graficos',document.getElementById('tbtn-graficos'));
-  if(was){ renderGapChart(); raceApply?.(); }
+  if(was){ if(per) setDesde(per); renderGapChart(); raceApply?.(); }
   syncUrl();
   const top=document.getElementById('gapCard').getBoundingClientRect().top+scrollY-document.getElementById('mainTabs').offsetHeight-8;
   scrollTo({top:Math.max(0,top),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 }
 function selectRow(el,nombre){
+  // Comparar usa los datos de hoy: desde un año pasado se abre el gráfico, que sí tiene toda la historia
+  if(rankYear){ openTeamChart(nombre); return; }
   const t=DB.franquicias.find(d=>d.nombre===nombre);
   if(!t||t.extinta){ // las extintas no están en Comparar: solo se resaltan
     if(selectedTeam===nombre){selectedTeam=null;el.classList.remove('selected');}
@@ -1231,8 +1314,12 @@ function selectRow(el,nombre){
 
 function sortBy(key){
   if(sortKey===key) sortAsc=!sortAsc; else{sortKey=key;sortAsc=key==='rank'||COLUMNS.find(c=>c.key===key)?.better==='low';}
-  const col=COLUMNS.find(c=>c.key===key);
-  DB.franquicias.sort((a,b)=>{
+  sortRows();
+  renderTable(getCurrentData());
+}
+function sortRows(){
+  const key=sortKey, col=COLUMNS.find(c=>c.key===key);
+  rows().sort((a,b)=>{
     const av=col?.calc?col.calc(a):a[key], bv=col?.calc?col.calc(b):b[key];
     const numCol=col?.calc||typeof av==='number'||typeof bv==='number';
     if(numCol) return sortAsc?(+av||0)-(+bv||0):(+bv||0)-(+av||0);
@@ -1822,6 +1909,7 @@ function openSim(a,b){
 function syncUrl(){
   const p=new URLSearchParams();
   if(currentTab!=='ranking') p.set('tab',currentTab);
+  else if(rankYear) p.set('ano',rankYear);
   if(currentTab==='comparar'){
     const a=document.getElementById('team1').value, b=document.getElementById('team2').value;
     if(a&&b){p.set('t1',a);p.set('t2',b);}
