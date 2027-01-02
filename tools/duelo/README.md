@@ -21,3 +21,9 @@ Genera la tarjeta 16:9 de un duelo del ranking de la mejor franquicia de la hist
 - `duelo`: dos equipos, la distancia hoy y cómo ha cambiado en los últimos días (duelo más ajustado, cambio de puesto o carrera por el #1), con el % de victorias de esta temporada de cada uno.
 - `temporada`: los que más puntos suman y los que más restan desde el inicio de la temporada; la Copa NBA se marca con *.
 - `--titulo` y `--subtitulo` para que la imagen diga lo mismo que el tuit. Para comparar con días anteriores usa el historial de git del repo (hace falta el historial completo, no un clon superficial) o, si no hay repo, la API de GitHub.
+
+## Escenarios en la web
+
+La pestaña «Duelos» y las páginas `/franquicia/…` usan las mismas cuentas, en `modelo.js` (raíz del repo). Si cambia una fórmula aquí, hay que cambiarla allí.
+
+Al empezar cada temporada hay que renovar `base_temporada.json` de esta carpeta y el de la raíz. El de la raíz lleva el año en que termina la temporada y, por equipo, `[victorias, derrotas, años, años en playoffs, temporadas de +50/70/80%]`. Mientras no se renueve, o cuando los tramos y rondas del curso ya estén sumados en el Sheet, la web oculta los escenarios sola.

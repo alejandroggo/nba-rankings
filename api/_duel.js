@@ -37,7 +37,7 @@ export function card(a, b, la, lb) {
     logoSrc ? { type: 'img', props: { src: logoSrc, width: 130, height: 130, style: { objectFit: 'contain' } } } : h('div', { width: 130, height: 130 }, []),
     h('div', { fontFamily: 'Bebas', fontSize: 64, lineHeight: 1, marginTop: 14, color: TEXT }, nick(t.nombre)),
     h('div', { fontSize: 26, color: MUTED, marginTop: 6 }, [
-      h('span', { fontWeight: 700, color: t.win ? ACCENT : TEXT }, `${t.rank}.º`),
+      h('span', { fontWeight: 700, color: t.win ? ACCENT : TEXT }, `#${t.rank}`),
       h('span', { marginLeft: 10 }, `· ${f1(t.puntos)} puntos`),
     ]),
   ]);
@@ -63,6 +63,37 @@ export function card(a, b, la, lb) {
       h('span', { fontWeight: 700 }, 'Alejandro Gaitán'),
     ]),
   ])]);
+}
+
+// Imagen de la página de una franquicia: /api/og?t=Los+Angeles+Lakers
+export function teamCard(t, logoSrc) {
+  const fin = (t.champ ?? 0) + (t.finals ?? 0);
+  const box = (v, l) => h('div', { flexDirection: 'column', width: 250 }, [
+    h('div', { fontFamily: 'Bebas', fontSize: 84, lineHeight: 1, color: TEXT }, String(v)),
+    h('div', { fontSize: 24, color: MUTED }, l),
+  ]);
+  return h('div', { width: 1200, height: 630, background: '#ffffff', fontFamily: 'Inter', color: TEXT }, [h('div', { flexDirection: 'column', width: 1072, height: 550, marginLeft: 64, marginTop: 44 }, [
+    h('div', { fontSize: 22, fontWeight: 700, color: ACCENT, letterSpacing: 3, textTransform: 'uppercase' }, '¿Cuál es la mejor franquicia de la historia de la NBA?'),
+    h('div', { alignItems: 'center', marginTop: 44 }, [
+      logoSrc ? { type: 'img', props: { src: logoSrc, width: 200, height: 200, style: { objectFit: 'contain' } } } : h('div', { width: 200, height: 200 }, []),
+      h('div', { flexDirection: 'column', marginLeft: 40 }, [
+        h('div', { fontFamily: 'Bebas', fontSize: 92, lineHeight: 1 }, t.nombre),
+        h('div', { fontSize: 36, color: MUTED, marginTop: 8 }, [h('span', { fontWeight: 700, color: ACCENT }, `#${t.rank}`), h('span', { marginLeft: 14 }, `· ${f1(t.puntos)} puntos`)]),
+      ]),
+    ]),
+    h('div', { justifyContent: 'space-between', marginTop: 48, borderTop: `1px solid ${BORDER}`, paddingTop: 28 }, [
+      box(t.champ ?? 0, t.champ === 1 ? 'Anillo' : 'Anillos'), box(fin, fin === 1 ? 'Final jugada' : 'Finales jugadas'), box(t.mvp ?? 0, 'MVP'), box(t.anos_po ?? 0, 'Años en playoffs'),
+    ]),
+    h('div', { justifyContent: 'space-between', marginTop: 'auto', fontSize: 20, color: MUTED }, [
+      h('span', {}, 'mejor-franquicia-nba.alejandroggo.com'), h('span', { fontWeight: 700 }, 'Alejandro Gaitán'),
+    ]),
+  ])]);
+}
+
+export function pickTeam(data, n) {
+  const live = data.franquicias.filter(d => !d.extinta).sort((x, y) => y.puntos - x.puntos);
+  const i = live.findIndex(d => d.nombre === n);
+  return i < 0 ? null : { ...live[i], rank: i + 1 };
 }
 
 export function pickTeams(data, n1, n2) {
